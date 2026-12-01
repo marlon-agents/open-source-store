@@ -27,11 +27,11 @@ Screenshots reais da interface — dá para ver como é o projeto **sem instalar
 
 ![Catálogo de apps da OpenStore](docs/screenshots/01-catalogo-busca.png)
 
-**Catálogo de apps**: a página inicial traz os 204 apps curados (yt-dlp, uv, LocalSend, Logseq, Ollama...) com versão da release, tamanho do download, status "DISPONÍVEL PARA INSTALAR" e score de segurança. A barra de busca consulta a **API pública do GitHub em tempo real** para pesquisar qualquer outro repositório open source.
+**Catálogo de apps**: a página inicial traz os 204 apps curados (yt-dlp, uv, LocalSend, Logseq, Ollama...) com versão da release, tamanho do download, status "DISPONÍVEL PARA INSTALAR" e **Catalog Score** (score de catálogo que resume sinais de metadados das releases no GitHub — não é uma auditoria de segurança nem garantia de confiabilidade). A barra de busca consulta a **API pública do GitHub em tempo real** para pesquisar qualquer outro repositório open source (resultados da busca ao vivo são exibidos como *Not rated*).
 
 ![Detalhes do aplicativo](docs/screenshots/02-detalhes-app.png)
 
-**Página de detalhes**: modal com os metadados completos do app — versão, tamanho, licença, autor, estrelas, score de segurança, verificação de integridade (SHA-256), flags de segurança, tags e as ações (instalar no desktop, abrir no GitHub, site oficial).
+**Página de detalhes**: modal com os metadados completos do app — versão, tamanho, licença, autor, estrelas, Catalog Score (score de catálogo), status de integridade (digest SHA-256 do GitHub, arquivo de checksum/assinatura não verificado ou não fornecido), flags de metadados/override manual, tags e as ações (instalar no desktop, abrir no GitHub, site oficial).
 
 ![Menu lateral com categorias](docs/screenshots/03-menu-categorias.png)
 

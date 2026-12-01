@@ -32,10 +32,10 @@ pub struct App {
     pub sha256: Option<String>,
     pub published_at: String,
     pub tags: Vec<String>,
-    /// Índice de segurança e confiabilidade (0-100)
+    /// Catalog Score (0 = not rated, 1-100 = curated GitHub release metadata score)
     #[serde(default)]
     pub trust_score: u8,
-    /// Selos positivos de verificação (ex: "osi-license", "sha256-verified")
+    /// Factual metadata flags (ex: "osi-license", "github-sha256-digest", "org-account", "security-policy", "manual-override")
     #[serde(default)]
     pub security_flags: Vec<String>,
     /// Alertas informativos (ex: "no-sha256-digest")
@@ -112,6 +112,7 @@ pub struct GhRepo {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SeedEntry {
     pub category: String,
+    /// Catalog Score (0 = not rated, 1-100 = curated GitHub release metadata score)
     pub trust_score: u8,
     #[serde(default)]
     pub security_flags: Vec<String>,

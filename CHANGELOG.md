@@ -6,6 +6,21 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e ca
 
 ## [Unreleased]
 
+Agradecimentos especiais a [@az0](https://github.com/az0) (mantenedor do BleachBit) pela auditoria técnica e feedback detalhado em [`bleachbit/bleachbit#2582`](https://github.com/bleachbit/bleachbit/discussions/2582#discussioncomment-20061317), que motivaram as correções abaixo.
+
+### Alterado
+- **Renomeação de "Trust Score" para "Catalog Score"** na interface web (`web/`), documentação (`README.md`, `README.pt-BR.md`), script de curadoria e comentários do backend Rust, deixando explícito que a pontuação resume sinais de metadados de releases do GitHub e não representa uma auditoria de segurança ou garantia de confiabilidade
+- **Fonte única de pontuação (`Catalog Score`)**: removidas as fórmulas divergentes no backend Rust e na busca ao vivo do frontend web; apps curados utilizam exclusivamente a pontuação do snapshot (`data/catalog-seed.json`), enquanto resultados de busca ao vivo passam a exibir `Not rated` (`trust_score: 0`) com estilo neutro
+- **Rótulos de integridade e governança mais honestos**: `sha256-verified` substituído por `github-sha256-digest` (emitido apenas quando há digest `sha256:` nativo do GitHub), `verified-org` renomeado para `org-account` (`GitHub Org Account`), e separação explícita para `checksum-file` (`Checksum File (unverified)`) e `signature-present-unverified` (`Signature File (unverified)`)
+
+### Adicionado
+- **Selo visível de `Manual Override`** nos cards, no cabeçalho do modal de detalhes e nas flags de metadados sempre que um aplicativo entra no catálogo via `manual_allowlist_overrides` (`manual-override`)
+
+### Corrigido
+- **Detecção real de `SECURITY.md`** no pipeline de curadoria (`scripts/fetch-top100.mjs`) e preservação de flags derivadas do seed (`security-policy`, `org-account`, `manual-override`) ao atualizar entradas no backend Rust
+- **Remoção do bypass de licença OSI em overrides manuais**: repositórios em `manual_allowlist_overrides` passam a exigir licença OSI permitida tanto na curadoria quanto no backend Rust
+- **Separação de arquivos `.sig`/`.asc` e manifestos de checksum**: arquivos de assinatura ou checksum não verificados não contam mais como digest SHA-256 verificado nem suprimem o aviso `no-sha256-digest`
+
 ## [0.1.3] - 2026-11-25
 
 ### Adicionado

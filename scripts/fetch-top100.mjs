@@ -2,9 +2,9 @@
 // aplicando o funil de 5 Portões definido em data/curation-policy.json:
 //   1) Fama Real & Maturidade (estrelas, idade >= 180d, >= 3 releases, downloads reais)
 //   2) Atividade Contínua (não-fork, não-arquivado, push e release recentes)
-//   3) Segurança & Licença (SPDX OSI obrigatório, blocklist, padrões de risco, SECURITY.md, SHA-256)
+//   3) Segurança & Licença (SPDX OSI obrigatório, blocklist, padrões de risco, SECURITY.md, GitHub SHA-256)
 //   4) Software Final Instalável (binários desktop reais para Windows/Linux/macOS; zero libs/listas)
-//   5) Índice de Qualidade & Segurança (0-100) + diversidade entre categorias
+//   5) Catalog Score (0-100, baseado em metadados de release no GitHub) + diversidade entre categorias
 //
 // Rode: node scripts/fetch-top100.mjs
 import { execFileSync } from 'node:child_process';
@@ -192,6 +192,104 @@ async function ghFetch(url, allowNotFound = false) {
   throw new Error(`Falha após retentativas em ${url}`);
 }
 
+async function ghGraphql(query, variables = {}) {
+  if (!TOKEN) return null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const r = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: {
+        ...HEADERS,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query, variables }),
+    });
+    if (r.status === 403 || r.status === 429) {
+      const remaining = r.headers.get('x-ratelimit-remaining');
+      const reset = r.headers.get('x-ratelimit-reset');
+      if (remaining === '0' && reset) {
+        const wait = Math.max(2000, Number(reset) * 1000 - Date.now() + 2000);
+        console.log(`Rate limit GraphQL atingido, aguardando ${Math.round(wait / 1000)}s...`);
+        await sleep(wait);
+        continue;
+      }
+      await sleep(15_000);
+      continue;
+    }
+    if (!r.ok) throw new Error(`HTTP ${r.status} em GraphQL`);
+    const json = await r.json();
+    if (json.errors?.length && !json.data) {
+      throw new Error(`GraphQL error: ${json.errors[0].message}`);
+    }
+    return json.data || null;
+  }
+  throw new Error('Falha após retentativas em GraphQL');
+}
+
+async function ghPathExists(url) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const r = await fetch(url, { method: 'HEAD', headers: HEADERS });
+    if (r.status === 200) return true;
+    if (r.status === 404) return false;
+    if (r.status === 403 || r.status === 429) {
+      const remaining = r.headers.get('x-ratelimit-remaining');
+      const reset = r.headers.get('x-ratelimit-reset');
+      if (remaining === '0' && reset) {
+        const wait = Math.max(2000, Number(reset) * 1000 - Date.now() + 2000);
+        console.log(`Rate limit atingido, aguardando ${Math.round(wait / 1000)}s...`);
+        await sleep(wait);
+        continue;
+      }
+      await sleep(15_000);
+      continue;
+    }
+    return false;
+  }
+  return false;
+}
+
+const securityPolicyCache = new Map();
+async function detectSecurityPolicy(fullName) {
+  const key = fullName.toLowerCase();
+  if (securityPolicyCache.has(key)) return securityPolicyCache.get(key);
+
+  if (TOKEN) {
+    const [owner, name] = fullName.split('/');
+    if (owner && name) {
+      try {
+        const data = await ghGraphql(
+          `query($owner: String!, $name: String!) {
+            repository(owner: $owner, name: $name) {
+              isSecurityPolicyEnabled
+            }
+          }`,
+          { owner, name },
+        );
+        if (typeof data?.repository?.isSecurityPolicyEnabled === 'boolean') {
+          const enabled = data.repository.isSecurityPolicyEnabled;
+          securityPolicyCache.set(key, enabled);
+          return enabled;
+        }
+      } catch {
+        // Fallback para sondagem direta de SECURITY.md via Contents HEAD API
+      }
+    }
+  }
+
+  for (const relPath of ['SECURITY.md', '.github/SECURITY.md', 'docs/SECURITY.md']) {
+    try {
+      if (await ghPathExists(`https://api.github.com/repos/${fullName}/contents/${relPath}`)) {
+        securityPolicyCache.set(key, true);
+        return true;
+      }
+    } catch {
+      // Ignora erro transitório e tenta o próximo caminho padrão
+    }
+  }
+
+  securityPolicyCache.set(key, false);
+  return false;
+}
+
 async function searchRepos(q, perPage = 30, page = 1) {
   const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${perPage}&page=${page}`;
   const data = await ghFetch(url);
@@ -365,28 +463,28 @@ function prioritizeSafeAssets(assets) {
   }));
 }
 
-function classifyAssetPlatforms(assets) {
+export function classifyAssetPlatforms(assets) {
   const platforms = new Set();
   const allowedHosts = policy.allowed_download_hosts;
   const winInstallers = [];
-  let hasChecksum = false;
+  let hasGithubSha256 = false;
+  let hasChecksumFile = false;
+  let hasSignatureFile = false;
 
   for (const a of assets || []) {
     if (!a?.name || !a?.browser_download_url) continue;
     const n = a.name.toLowerCase();
 
-    if (a.digest && String(a.digest).toLowerCase().startsWith('sha256:')) {
-      hasChecksum = true;
-    }
-    if (
+    const isSignatureAsset = n.endsWith('.sig') || n.endsWith('.asc');
+    if (isSignatureAsset) {
+      hasSignatureFile = true;
+    } else if (
       n.includes('sha256') ||
       n.includes('checksum') ||
       n.endsWith('.sha256sum') ||
-      n.endsWith('.sha256') ||
-      n.endsWith('.sig') ||
-      n.endsWith('.asc')
+      n.endsWith('.sha256')
     ) {
-      hasChecksum = true;
+      hasChecksumFile = true;
     }
 
     if (a.size <= 0) continue;
@@ -398,6 +496,10 @@ function classifyAssetPlatforms(assets) {
     }
 
     if (isNonDesktopOrIgnoredAsset(n)) continue;
+
+    if (a.digest && String(a.digest).toLowerCase().startsWith('sha256:')) {
+      hasGithubSha256 = true;
+    }
 
     // Exclude non-installer archive formats from Windows platform qualification
     const isUnsupportedWinArchive = /\.(snap|flatpak|txz|tar\.xz|bz2|7z)$/i.test(n);
@@ -424,7 +526,7 @@ function classifyAssetPlatforms(assets) {
     if (isMac) platforms.add('macos');
   }
 
-  return { platforms, winInstallers, hasChecksum };
+  return { platforms, winInstallers, hasGithubSha256, hasChecksumFile, hasSignatureFile };
 }
 
 function matchesBlocked(repo) {
@@ -983,7 +1085,7 @@ export async function evaluateCandidate(fullName, prefetchedRepo = null) {
     return { ok: false, id: repo.full_name, reason: blockReason };
   }
   const spdx = repo.license?.spdx_id || '';
-  if (!override && !policy.allowed_licenses.includes(spdx)) {
+  if (!policy.allowed_licenses.includes(spdx)) {
     return { ok: false, id: repo.full_name, reason: `untrusted_license:${spdx || 'NONE'}` };
   }
 
@@ -1020,7 +1122,8 @@ export async function evaluateCandidate(fullName, prefetchedRepo = null) {
   }
 
   // Portão 4: binários desktop instaláveis
-  const { platforms, winInstallers, hasChecksum } = classifyAssetPlatforms(latest.assets || []);
+  const { platforms, winInstallers, hasGithubSha256, hasChecksumFile, hasSignatureFile } =
+    classifyAssetPlatforms(latest.assets || []);
   if (platforms.size === 0) {
     return { ok: false, id: repo.full_name, reason: 'no_desktop_binaries' };
   }
@@ -1048,15 +1151,13 @@ export async function evaluateCandidate(fullName, prefetchedRepo = null) {
     return { ok: false, id: repo.full_name, reason: `low_safe_latest_downloads:${safeLatestDownloads}` };
   }
 
-  let hasSecurityPolicy = false;
-  const community = await ghFetch(`https://api.github.com/repos/${repo.full_name}/community/profile`, true);
-  if (community?.files?.security) hasSecurityPolicy = true;
+  const hasSecurityPolicy = await detectSecurityPolicy(repo.full_name);
 
-  // Portão 5: cálculo do Score Composto (0..100)
+  // Portão 5: cálculo do Catalog Score (0..100; salvo na chave JSON `trust_score` por compatibilidade)
   const starsPts = Math.min(15, Math.max(0, Math.round((Math.log10(Math.max(repo.stargazers_count, 10)) - 3.0) * 7.5)));
   const dlPts = Math.min(15, Math.max(0, Math.round((Math.log10(Math.max(recentDownloads, 1)) - 3.5) * 4.5)));
   const licensePts = 10;
-  const checksumPts = hasChecksum ? 10 : 0;
+  const integrityPts = hasGithubSha256 ? 10 : 0;
   const isOrg = repo.owner?.type === 'Organization';
   const governancePts = (isOrg ? 5 : 0) + (hasSecurityPolicy ? 5 : 0);
   const maturityPts = repoAgeDays >= 730 ? 5 : 2;
@@ -1064,16 +1165,19 @@ export async function evaluateCandidate(fullName, prefetchedRepo = null) {
   const relPts = releaseAgeDays <= 90 ? 10 : releaseAgeDays <= 180 ? 6 : 3;
   const platPts = Math.min(15, platforms.size * 5);
 
-  const trustScore = Math.min(
+  const catalogScore = Math.min(
     100,
-    starsPts + dlPts + licensePts + checksumPts + governancePts + maturityPts + pushPts + relPts + platPts,
+    starsPts + dlPts + licensePts + integrityPts + governancePts + maturityPts + pushPts + relPts + platPts,
   );
 
   const securityFlags = ['osi-license'];
-  if (hasChecksum) securityFlags.push('sha256-verified');
+  if (hasGithubSha256) securityFlags.push('github-sha256-digest');
+  if (hasChecksumFile) securityFlags.push('checksum-file');
+  if (hasSignatureFile) securityFlags.push('signature-present-unverified');
   if (hasSecurityPolicy) securityFlags.push('security-policy');
-  if (isOrg) securityFlags.push('verified-org');
+  if (isOrg) securityFlags.push('org-account');
   if (repoAgeDays >= 730) securityFlags.push('mature-repo');
+  if (override) securityFlags.push('manual-override');
 
   const category = override?.category || inferCategory(repo);
 
@@ -1082,17 +1186,20 @@ export async function evaluateCandidate(fullName, prefetchedRepo = null) {
     id: repo.full_name,
     isOverride: Boolean(override),
     category,
-    trustScore,
+    catalogScore,
+    trustScore: catalogScore,
     securityFlags,
     platforms: [...platforms],
-    hasChecksum,
+    hasGithubSha256,
+    hasChecksumFile,
+    hasSignatureFile,
     hasSecurityPolicy,
     repoAgeDays: Math.round(repoAgeDays),
     recentDownloads,
     latestDownloads,
     seedEntry: {
       category,
-      trust_score: trustScore,
+      trust_score: catalogScore,
       security_flags: securityFlags,
       repo: {
         full_name: repo.full_name,
@@ -1126,7 +1233,7 @@ export async function evaluateCandidate(fullName, prefetchedRepo = null) {
 
 function selectBalancedCatalog(approved, existingIdsSet) {
   const byScoreDesc = (a, b) =>
-    b.trustScore - a.trustScore || b.seedEntry.repo.stargazers_count - a.seedEntry.repo.stargazers_count;
+    b.catalogScore - a.catalogScore || b.seedEntry.repo.stargazers_count - a.seedEntry.repo.stargazers_count;
   const organic = approved.filter(item => !item.isOverride).sort(byScoreDesc);
   const overrides = approved.filter(item => item.isOverride);
 
@@ -1211,16 +1318,16 @@ function buildAuditMarkdown(selected, rejected, totalCandidates) {
     '',
     `## Top ${T.target_count} Softwares Selecionados`,
     '',
-    '| # | Repositório | Categoria | Score | Estrelas | Downloads (3 rel.) | Idade | Licença | SHA-256 | Plataformas |',
+    '| # | Repositório | Categoria | Catalog Score | Estrelas | Downloads (3 rel.) | Idade | Licença | GitHub SHA-256 | Plataformas |',
     '| ---: | :--- | :--- | ---: | ---: | ---: | ---: | :--- | :---: | :--- |',
   ];
 
   selected.forEach((s, i) => {
     const r = s.seedEntry.repo;
     const spdx = r.license?.spdx_id || 'NONE';
-    const sha = s.hasChecksum ? 'Sim' : 'Não';
+    const sha = s.hasGithubSha256 ? 'Sim' : 'Não';
     lines.push(
-      `| ${i + 1} | [${r.full_name}](${r.html_url}) | ${s.category} | **${s.trustScore}** | ${r.stargazers_count.toLocaleString('en-US')} | ${s.recentDownloads.toLocaleString('en-US')} | ${s.repoAgeDays}d | \`${spdx}\` | ${sha} | ${s.platforms.join(', ')} |`,
+      `| ${i + 1} | [${r.full_name}](${r.html_url}) | ${s.category} | **${s.catalogScore}** | ${r.stargazers_count.toLocaleString('en-US')} | ${s.recentDownloads.toLocaleString('en-US')} | ${s.repoAgeDays}d | \`${spdx}\` | ${sha} | ${s.platforms.join(', ')} |`,
     );
   });
 
@@ -1343,7 +1450,7 @@ async function main() {
   console.log(`curated.json: ${selected.length} | rejected: ${rejected.length}`);
   selected.slice(0, 15).forEach((s, idx) => {
     console.log(
-      `${String(idx + 1).padStart(2)}. ${s.id.padEnd(36)} Score ${String(s.trustScore).padStart(3)} | ★ ${String(s.seedEntry.repo.stargazers_count).padStart(7)} | ${s.category}`,
+      `${String(idx + 1).padStart(2)}. ${s.id.padEnd(36)} Catalog Score ${String(s.catalogScore).padStart(3)} | ★ ${String(s.seedEntry.repo.stargazers_count).padStart(7)} | ${s.category}`,
     );
   });
 }
