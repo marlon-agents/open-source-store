@@ -92,6 +92,10 @@ cd src-tauri
 cargo test
 ```
 
+## Agradecimentos
+
+- **[Andrew Ziem (`@az0`)](https://github.com/az0)** (mantenedor do BleachBit) — pela [auditoria detalhada em `bleachbit/bleachbit#2582`](https://github.com/bleachbit/bleachbit/discussions/2582#discussioncomment-20061317) que levou à reformulação do Catalog Score ([PR #31](https://github.com/marlonferreira1800-hue/open-source-store/pull/31)) e às issues do roadmap ([#28](https://github.com/marlonferreira1800-hue/open-source-store/issues/28), [#29](https://github.com/marlonferreira1800-hue/open-source-store/issues/29), [#30](https://github.com/marlonferreira1800-hue/open-source-store/issues/30)).
+
 ## Documentação e Contribuição
 
 - Arquitetura técnica: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)

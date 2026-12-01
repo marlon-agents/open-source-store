@@ -191,6 +191,10 @@ cargo test
 | `save_github_token(token)` | Store optional GitHub token for higher API rate limits |
 | `get_downloads_path()` | Return local downloads directory path |
 
+## Acknowledgments
+
+- **[Andrew Ziem (`@az0`)](https://github.com/az0)** (BleachBit maintainer) — for the [detailed audit in `bleachbit/bleachbit#2582`](https://github.com/bleachbit/bleachbit/discussions/2582#discussioncomment-20061317) that led to the Catalog Score redesign ([PR #31](https://github.com/marlonferreira1800-hue/open-source-store/pull/31)) and roadmap issues ([#28](https://github.com/marlonferreira1800-hue/open-source-store/issues/28), [#29](https://github.com/marlonferreira1800-hue/open-source-store/issues/29), [#30](https://github.com/marlonferreira1800-hue/open-source-store/issues/30)).
+
 ## Documentation & Contributing
 
 - Technical architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
