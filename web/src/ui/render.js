@@ -64,12 +64,16 @@ function appCardHtml(app) {
         ? '<span class="status-pill status-pill--update">UPDATE AVAILABLE</span>'
         : (!app.installed ? '<span class="status-pill status-pill--available">READY TO INSTALL</span>' : '');
 
+    const flags = app.security_flags || [];
     const releaseStatus = getReleaseStatus(app);
     const stalePillHtml = releaseStatus.isStale
         ? '<span class="status-pill status-pill--stale">STALE RELEASE</span>'
         : '';
-    const statusPillsHtml = (statusPillHtml || stalePillHtml)
-        ? `<div class="status-pills">${statusPillHtml}${stalePillHtml}</div>`
+    const manualOverridePillHtml = flags.includes('manual-override')
+        ? '<span class="status-pill status-pill--override" title="Included via curation policy manual allowlist override">MANUAL OVERRIDE</span>'
+        : '';
+    const statusPillsHtml = (statusPillHtml || stalePillHtml || manualOverridePillHtml)
+        ? `<div class="status-pills">${statusPillHtml}${stalePillHtml}${manualOverridePillHtml}</div>`
         : '';
 
     const sizeLine = app.size_bytes > 0
@@ -97,11 +101,14 @@ function appCardHtml(app) {
         primaryActionsHtml = `<button class="btn btn-secondary btn-small" data-action="download" data-app-id="${idAttr}">INSTALL</button>`;
     }
 
-    const hasSha = Boolean(app.sha256) || (app.security_flags || []).includes('sha256-verified');
+    const hasSha = Boolean(app.sha256) || flags.includes('github-sha256-digest');
     const score = Number(app.trust_score || 0);
-    const trustTitle = score > 0
-        ? `Trust score: ${score}/100${hasSha ? ' • SHA-256' : ''}`
-        : 'Security details';
+    const scoreTitle = score > 0
+        ? `Catalog score: ${score}/100${hasSha ? ' • GitHub SHA-256' : ''}`
+        : 'Catalog score: Not rated (live search)';
+    const scoreBtnClass = score >= 75
+        ? 'trust-high'
+        : (score > 0 ? 'trust-med' : 'trust-unrated');
 
     const cardClasses = [
         'app-card',
@@ -131,7 +138,7 @@ function appCardHtml(app) {
             </div>
             <div class="app-actions">
                 ${primaryActionsHtml}
-                <button class="square-tool-btn ${score >= 75 ? 'trust-high' : 'trust-med'}" title="${esc(trustTitle)}" data-action="detail" data-app-id="${idAttr}">
+                <button class="square-tool-btn ${scoreBtnClass}" title="${esc(scoreTitle)}" aria-label="${esc(scoreTitle)}" data-action="detail" data-app-id="${idAttr}">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </button>
                 <button class="square-tool-btn" title="Details" data-action="detail" data-app-id="${idAttr}">&#8943;</button>
@@ -179,40 +186,75 @@ export function renderAppDetail(app) {
     const homeHref = esc(safeUrl(app.homepage));
     const descHtml = esc(app.description || '').replace(/\n/g, '<br>');
 
+    const flags = app.security_flags || [];
+    const score = Number(app.trust_score || 0);
+    const isManualOverride = flags.includes('manual-override');
+
     const flagLabels = {
         'osi-license': 'OSI License',
-        'sha256-verified': 'SHA-256 Verified',
+        'github-sha256-digest': 'GitHub SHA-256 Digest',
+        'sha256-verified': 'GitHub SHA-256 Digest',
+        'checksum-file': 'Checksum File (unverified)',
+        'signature-present-unverified': 'Signature File (unverified)',
         'security-policy': 'SECURITY.md',
-        'verified-org': 'Verified Org',
+        'org-account': 'GitHub Org Account',
+        'verified-org': 'GitHub Org Account',
         'mature-repo': 'Mature Project',
+        'manual-override': 'Manual Override',
     };
     const warningLabels = {
         'no-sha256-digest': 'This release does not provide a native SHA-256 digest; verify the binary in the official repository before running.',
     };
-    const flagsHtml = (app.security_flags || []).length
-        ? `<div class="security-flags">${app.security_flags.map(f => `<span class="security-flag">&#10003; ${esc(flagLabels[f] || f)}</span>`).join('')}</div>`
+    const unverifiedFlags = new Set(['checksum-file', 'signature-present-unverified']);
+    const renderFlag = (f) => {
+        const label = esc(flagLabels[f] || f);
+        if (f === 'manual-override') {
+            return `<span class="security-flag security-flag--override">&#9873; ${label}</span>`;
+        }
+        if (unverifiedFlags.has(f)) {
+            return `<span class="security-flag security-flag--unverified">&#8226; ${label}</span>`;
+        }
+        return `<span class="security-flag">&#10003; ${label}</span>`;
+    };
+    const flagsHtml = flags.length
+        ? `<div class="security-flags">${flags.map(renderFlag).join('')}</div>`
         : '';
     const warningsHtml = (app.warnings || []).length
         ? `<div class="security-warning">&#9888; ${app.warnings.map(w => esc(warningLabels[w] || w)).join(' ')}</div>`
         : '';
 
+    let integrityLabel = 'Not provided';
+    if (app.sha256) {
+        integrityLabel = 'GitHub SHA-256 digest';
+    } else if (flags.includes('checksum-file')) {
+        integrityLabel = 'Checksum file (unverified)';
+    } else if (flags.includes('signature-present-unverified')) {
+        integrityLabel = 'Signature file (unverified)';
+    }
+
     const releaseStatus = getReleaseStatus(app);
     const staleDetailBadge = releaseStatus.isStale
         ? ' <span class="status-pill status-pill--stale status-pill--compact">STALE</span>'
+        : '';
+    const manualOverrideDetailBadge = isManualOverride
+        ? '<span class="status-pill status-pill--override" title="Included via curation policy manual allowlist override">MANUAL OVERRIDE</span>'
         : '';
 
     dom.appDetailContent.innerHTML = `
         <div class="app-detail-header">
             <img src="${esc(safeUrl(app.icon_url) || DEFAULT_ICON)}" alt="${esc(app.name)}" class="app-detail-icon" data-fallback="${DEFAULT_ICON}" />
             <div class="app-detail-info">
-                <h1 class="app-detail-name">${esc(app.name)}</h1>
+                <div class="app-detail-title-row">
+                    <h1 class="app-detail-name">${esc(app.name)}</h1>
+                    ${manualOverrideDetailBadge}
+                </div>
                 <p class="app-detail-tagline">${esc(app.tagline || '')}</p>
                 <div class="app-detail-meta">
                     <div class="meta-item"><span class="meta-label">Version</span><span class="meta-value">${esc(app.version || '-')}</span></div>
                     <div class="meta-item"><span class="meta-label">Size</span><span class="meta-value">${formatBytes(app.size_bytes)}</span></div>
                     <div class="meta-item"><span class="meta-label">License</span><span class="meta-value">${esc(app.license)}</span></div>
-                    <div class="meta-item"><span class="meta-label">Trust Score</span><span class="meta-value">${app.trust_score ? esc(app.trust_score + '/100') : '-'}</span></div>
-                    <div class="meta-item"><span class="meta-label">Integrity</span><span class="meta-value">${app.sha256 ? 'SHA-256 OK' : ((app.security_flags || []).includes('sha256-verified') ? 'Release checksum' : 'Not provided')}</span></div>
+                    <div class="meta-item"><span class="meta-label">Catalog Score</span><span class="meta-value">${score > 0 ? esc(score + '/100') : 'Not rated'}</span></div>
+                    <div class="meta-item"><span class="meta-label">Integrity</span><span class="meta-value">${esc(integrityLabel)}</span></div>
                     <div class="meta-item"><span class="meta-label">Author</span><span class="meta-value">${esc(app.author)}</span></div>
                     <div class="meta-item"><span class="meta-label">&#9733; Stars</span><span class="meta-value">${(app.stars || 0).toLocaleString('en-US')}</span></div>
                     <div class="meta-item"><span class="meta-label">Latest Release</span><span class="meta-value">${esc(releaseStatus.label)}${staleDetailBadge}</span></div>

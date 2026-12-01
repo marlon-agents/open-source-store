@@ -232,7 +232,7 @@ pub fn is_famous_and_active(repo: &GhRepo) -> bool {
     if is_blocked_repo_metadata(repo) {
         return false;
     }
-    has_allowed_license(repo) || has_override
+    has_allowed_license(repo)
 }
 
 /// Valida se uma release é estável, recente, popular (fora da carência) e com URLs confiáveis.
@@ -595,121 +595,99 @@ fn infer_category(repo: &GhRepo) -> String {
     best_cat.to_string()
 }
 
-fn count_supported_platforms(assets: &[GhAsset]) -> u32 {
-    let mut win = false;
-    let mut linux = false;
-    let mut mac = false;
-    for asset in assets {
-        if asset.size == 0 || is_dangerous_extension(&asset.name) {
-            continue;
-        }
-        let n = asset.name.to_ascii_lowercase();
-        if n.ends_with(".msi")
-            || n.ends_with(".exe")
-            || ((n.contains("win") || n.contains("windows")) && n.ends_with(".zip"))
-        {
-            win = true;
-        }
-        if n.ends_with(".appimage")
-            || n.ends_with(".deb")
-            || n.ends_with(".rpm")
-            || (n.contains("linux") && (n.ends_with(".tar.gz") || n.ends_with(".tgz")))
-        {
-            linux = true;
-        }
-        if n.ends_with(".dmg")
-            || n.ends_with(".pkg")
-            || ((n.contains("macos") || n.contains("darwin") || n.contains("osx"))
-                && (n.ends_with(".zip") || n.ends_with(".tar.gz")))
-        {
-            mac = true;
-        }
+fn normalize_sha256_digest(digest: Option<&str>) -> Option<String> {
+    let raw = digest?.trim();
+    let prefix = raw.get(..7)?;
+    if !prefix.eq_ignore_ascii_case("sha256:") {
+        return None;
     }
-    u32::from(win) + u32::from(linux) + u32::from(mac)
+    let hex = raw[7..].trim();
+    if hex.is_empty() {
+        return None;
+    }
+    Some(format!("sha256:{hex}"))
 }
 
-fn compute_trust_and_flags(
+fn is_sha256_digest(digest: Option<&str>) -> bool {
+    normalize_sha256_digest(digest).is_some()
+}
+
+fn is_signature_asset(name: &str) -> bool {
+    let lower = name.trim().to_ascii_lowercase();
+    lower.ends_with(".sig") || lower.ends_with(".asc")
+}
+
+fn is_checksum_asset(name: &str) -> bool {
+    let lower = name.trim().to_ascii_lowercase();
+    if lower.ends_with(".sig") || lower.ends_with(".asc") {
+        return false;
+    }
+    lower.contains("sha256")
+        || lower.contains("checksum")
+        || lower.ends_with(".sha256sum")
+        || lower.ends_with(".sha256")
+}
+
+fn normalize_seed_flag(flag: &str) -> Option<&str> {
+    match flag {
+        "verified-org" => Some("org-account"),
+        "sha256-verified" => None,
+        other => Some(other),
+    }
+}
+
+fn push_unique_flag(flags: &mut Vec<String>, flag: &str) {
+    if !flags.iter().any(|existing| existing == flag) {
+        flags.push(flag.to_string());
+    }
+}
+
+/// Extrai flags factuais de metadados e alertas informativos (sem calcular Catalog Score).
+fn compute_metadata_flags(
     repo: &GhRepo,
     release: Option<&GhRelease>,
     sha256: Option<&str>,
-    downloads: u64,
-) -> (u8, Vec<String>, Vec<String>) {
+) -> (Vec<String>, Vec<String>) {
     let has_osi_license = has_allowed_license(repo);
-    let has_sha256 = sha256.is_some();
+    let has_github_sha256 = is_sha256_digest(sha256);
+    let has_checksum_file =
+        release.is_some_and(|r| r.assets.iter().any(|a| is_checksum_asset(&a.name)));
+    let has_signature_file =
+        release.is_some_and(|r| r.assets.iter().any(|a| is_signature_asset(&a.name)));
     let repo_age_days = days_since(repo.created_at.as_deref());
-    let push_age_days = days_since(repo.pushed_at.as_deref());
-    let release_age_days = release.and_then(|r| days_since(r.published_at.as_deref()));
-
-    let stars_pts: u32 = match repo.stargazers_count {
-        100_000.. => 20,
-        25_000.. => 16,
-        10_000.. => 12,
-        3_000.. => 8,
-        1_000.. => 4,
-        _ => 0,
-    };
-    let dl_pts: u32 = match downloads {
-        100_000.. => 20,
-        20_000.. => 15,
-        5_000.. => 10,
-        500.. => 5,
-        _ => 0,
-    };
-    let license_pts: u32 = if has_osi_license { 15 } else { 0 };
-    let checksum_pts: u32 = if has_sha256 { 15 } else { 0 };
-    let maturity_pts: u32 = match repo_age_days {
-        Some(d) if d >= 730 => 10,
-        Some(d) if d >= 180 => 5,
-        _ => 0,
-    };
-    let push_pts: u32 = match push_age_days {
-        Some(d) if d <= 30 => 10,
-        Some(d) if d <= 90 => 7,
-        Some(d) if d <= 180 => 4,
-        Some(d) if d <= 365 => 2,
-        _ => 0,
-    };
-    let rel_pts: u32 = match release_age_days {
-        Some(d) if d <= 90 => 5,
-        Some(d) if d <= 180 => 3,
-        Some(d) if d <= 365 => 1,
-        _ => 0,
-    };
-    let plat_pts: u32 = release
-        .map(|r| (count_supported_platforms(&r.assets) * 2).min(5))
-        .unwrap_or(0);
-
-    let total = (stars_pts
-        + dl_pts
-        + license_pts
-        + checksum_pts
-        + maturity_pts
-        + push_pts
-        + rel_pts
-        + plat_pts)
-        .min(100) as u8;
+    let has_manual_override = manual_override(&repo.full_name).is_some();
 
     let mut security_flags = Vec::new();
     if has_osi_license {
         security_flags.push("osi-license".to_string());
     }
-    if has_sha256 {
-        security_flags.push("sha256-verified".to_string());
+    if has_github_sha256 {
+        security_flags.push("github-sha256-digest".to_string());
+    }
+    if has_checksum_file {
+        security_flags.push("checksum-file".to_string());
+    }
+    if has_signature_file {
+        security_flags.push("signature-present-unverified".to_string());
     }
     if repo_age_days.is_some_and(|d| d >= 730) {
         security_flags.push("mature-repo".to_string());
     }
+    if has_manual_override {
+        security_flags.push("manual-override".to_string());
+    }
 
-    let warnings = if has_sha256 {
+    let warnings = if has_github_sha256 {
         Vec::new()
     } else {
         vec!["no-sha256-digest".to_string()]
     };
 
-    (total, security_flags, warnings)
+    (security_flags, warnings)
 }
 
 /// Monta o objeto App a partir do repo + release, escolhendo o asset seguro da plataforma atual.
+/// Apps não curados / busca ao vivo recebem Catalog Score `0` (0 = not rated, 1-100 = curated GitHub release metadata score).
 fn build_app(repo: &GhRepo, release: Option<&GhRelease>, category_hint: &str) -> App {
     let (version, release_url, published_at, downloads, asset) = match release {
         Some(r) => {
@@ -739,17 +717,12 @@ fn build_app(repo: &GhRepo, release: Option<&GhRelease>, category_hint: &str) ->
             a.browser_download_url.clone(),
             a.name.clone(),
             a.size,
-            a.digest
-                .as_deref()
-                .map(str::trim)
-                .filter(|d| !d.is_empty())
-                .map(str::to_string),
+            normalize_sha256_digest(a.digest.as_deref()),
         ),
         None => (String::new(), String::new(), 0, None),
     };
 
-    let (trust_score, security_flags, warnings) =
-        compute_trust_and_flags(repo, release, sha256.as_deref(), downloads);
+    let (security_flags, warnings) = compute_metadata_flags(repo, release, sha256.as_deref());
 
     App {
         id: repo.full_name.clone(),
@@ -780,7 +753,7 @@ fn build_app(repo: &GhRepo, release: Option<&GhRelease>, category_hint: &str) ->
         sha256,
         published_at,
         tags: repo.topics.clone(),
-        trust_score,
+        trust_score: 0,
         security_flags,
         warnings,
         installed: false,
@@ -790,27 +763,38 @@ fn build_app(repo: &GhRepo, release: Option<&GhRelease>, category_hint: &str) ->
     }
 }
 
-/// Constrói um App a partir de uma entrada pré-validada de `data/catalog-seed.json`.
+/// Constrói um App a partir de uma entrada pré-validada de `data/catalog-seed.json`,
+/// preservando `entry.trust_score` como Catalog Score (0 = not rated, 1-100 = curated GitHub release metadata score).
 pub fn build_app_from_seed(entry: &SeedEntry) -> App {
     let mut app = build_app(&entry.repo, Some(&entry.release), &entry.category);
     app.trust_score = entry.trust_score;
-    let mut flags = entry.security_flags.clone();
-    for flag in app.security_flags {
-        if !flags.contains(&flag) {
-            flags.push(flag);
+    let mut flags = Vec::with_capacity(entry.security_flags.len() + app.security_flags.len());
+    for flag in &entry.security_flags {
+        if let Some(normalized) = normalize_seed_flag(flag) {
+            push_unique_flag(&mut flags, normalized);
         }
+    }
+    for flag in &app.security_flags {
+        push_unique_flag(&mut flags, flag);
     }
     app.security_flags = flags;
     app
 }
 
+/// Atualiza metadados de um app do seed preservando `seed.trust_score` (Catalog Score)
+/// e flags derivadas do seed (`security-policy`, `org-account`, `manual-override`).
 fn build_refreshed_seed_app(repo: &GhRepo, release: &GhRelease, seed: &SeedEntry) -> App {
     let mut app = build_app(repo, Some(release), &seed.category);
-    for flag in ["security-policy", "verified-org"] {
-        if seed.security_flags.iter().any(|f| f == flag)
-            && !app.security_flags.iter().any(|f| f == flag)
-        {
-            app.security_flags.push(flag.to_string());
+    app.trust_score = seed.trust_score;
+    for raw_flag in &seed.security_flags {
+        let Some(normalized) = normalize_seed_flag(raw_flag) else {
+            continue;
+        };
+        if matches!(
+            normalized,
+            "security-policy" | "org-account" | "manual-override"
+        ) {
+            push_unique_flag(&mut app.security_flags, normalized);
         }
     }
     app
@@ -1335,14 +1319,15 @@ mod tests {
     }
 
     #[test]
-    fn build_app_calcula_trust_score_flags_e_warnings() {
+    fn build_app_live_search_nao_pontua_e_emite_flags_honestas() {
         let recent = days_ago(3);
         let mut r = repo(40_000, Some(&recent));
         r.created_at = Some(days_ago(900));
 
+        // Sem digest -> trust_score == 0, sem github-sha256-digest, com warning no-sha256-digest
         let rel_no_sha = safe_release(10, 25_000, None);
         let app_no_sha = build_app(&r, Some(&rel_no_sha), "");
-        assert!(app_no_sha.trust_score >= 60);
+        assert_eq!(app_no_sha.trust_score, 0);
         assert!(app_no_sha
             .security_flags
             .contains(&"osi-license".to_string()));
@@ -1351,16 +1336,183 @@ mod tests {
             .contains(&"mature-repo".to_string()));
         assert!(!app_no_sha
             .security_flags
+            .contains(&"github-sha256-digest".to_string()));
+        assert!(!app_no_sha
+            .security_flags
             .contains(&"sha256-verified".to_string()));
         assert_eq!(app_no_sha.warnings, vec!["no-sha256-digest".to_string()]);
 
+        // Digest que não começa com sha256: não conta como github-sha256-digest
+        let rel_non_sha = safe_release(10, 25_000, Some("md5:deadbeef"));
+        let app_non_sha = build_app(&r, Some(&rel_non_sha), "");
+        assert_eq!(app_non_sha.trust_score, 0);
+        assert!(app_non_sha.sha256.is_none());
+        assert!(!app_non_sha
+            .security_flags
+            .contains(&"github-sha256-digest".to_string()));
+        assert_eq!(app_non_sha.warnings, vec!["no-sha256-digest".to_string()]);
+
+        // Com digest sha256: real -> trust_score continua 0 (live search), emite github-sha256-digest e sem warnings
         let rel_with_sha = safe_release(10, 25_000, Some("sha256:deadbeef"));
         let app_with_sha = build_app(&r, Some(&rel_with_sha), "");
-        assert!(app_with_sha.trust_score > app_no_sha.trust_score);
+        assert_eq!(app_with_sha.trust_score, 0);
+        assert_eq!(app_with_sha.sha256.as_deref(), Some("sha256:deadbeef"));
         assert!(app_with_sha
+            .security_flags
+            .contains(&"github-sha256-digest".to_string()));
+        assert!(!app_with_sha
             .security_flags
             .contains(&"sha256-verified".to_string()));
         assert!(app_with_sha.warnings.is_empty());
+
+        // Assets .sig / .asc emitem signature-present-unverified, NÃO github-sha256-digest,
+        // e NÃO suprimem o warning no-sha256-digest
+        for sig_ext in ["safe-app.msi.sig", "safe-app.msi.asc"] {
+            let mut rel_sig = safe_release(10, 25_000, None);
+            rel_sig.assets.push(safe_asset(sig_ext, 100, None));
+            let app_sig = build_app(&r, Some(&rel_sig), "");
+            assert_eq!(app_sig.trust_score, 0);
+            assert!(app_sig
+                .security_flags
+                .contains(&"signature-present-unverified".to_string()));
+            assert!(!app_sig
+                .security_flags
+                .contains(&"github-sha256-digest".to_string()));
+            assert!(!app_sig
+                .security_flags
+                .contains(&"checksum-file".to_string()));
+            assert_eq!(app_sig.warnings, vec!["no-sha256-digest".to_string()]);
+        }
+
+        // Arquivo de checksum emite checksum-file, NÃO github-sha256-digest, e NÃO suprime no-sha256-digest
+        let mut rel_checksum = safe_release(10, 25_000, None);
+        rel_checksum
+            .assets
+            .push(safe_asset("SHA256SUMS.txt", 100, None));
+        let app_checksum = build_app(&r, Some(&rel_checksum), "");
+        assert_eq!(app_checksum.trust_score, 0);
+        assert!(app_checksum
+            .security_flags
+            .contains(&"checksum-file".to_string()));
+        assert!(!app_checksum
+            .security_flags
+            .contains(&"github-sha256-digest".to_string()));
+        assert_eq!(app_checksum.warnings, vec!["no-sha256-digest".to_string()]);
+    }
+
+    #[test]
+    fn build_refreshed_seed_app_preserva_catalog_score_e_flags_do_seed() {
+        let recent = days_ago(2);
+        let r = repo(40_000, Some(&recent));
+        let rel = safe_release(5, 25_000, Some("sha256:cafebabe"));
+        let seed = SeedEntry {
+            category: "Development".into(),
+            trust_score: 84,
+            security_flags: vec![
+                "osi-license".into(),
+                "github-sha256-digest".into(),
+                "security-policy".into(),
+                "org-account".into(),
+                "manual-override".into(),
+            ],
+            repo: r.clone(),
+            release: rel.clone(),
+        };
+
+        let refreshed = build_refreshed_seed_app(&r, &rel, &seed);
+        assert_eq!(refreshed.trust_score, 84);
+        assert!(refreshed
+            .security_flags
+            .contains(&"security-policy".to_string()));
+        assert!(refreshed
+            .security_flags
+            .contains(&"org-account".to_string()));
+        assert!(refreshed
+            .security_flags
+            .contains(&"manual-override".to_string()));
+        assert!(refreshed
+            .security_flags
+            .contains(&"github-sha256-digest".to_string()));
+        assert!(!refreshed
+            .security_flags
+            .contains(&"verified-org".to_string()));
+
+        // Legado "verified-org" no seed é normalizado para "org-account" sem duplicação
+        let legacy_seed = SeedEntry {
+            category: "Development".into(),
+            trust_score: 77,
+            security_flags: vec![
+                "osi-license".into(),
+                "sha256-verified".into(),
+                "verified-org".into(),
+                "security-policy".into(),
+            ],
+            repo: r.clone(),
+            release: rel.clone(),
+        };
+        let refreshed_legacy = build_refreshed_seed_app(&r, &rel, &legacy_seed);
+        assert_eq!(refreshed_legacy.trust_score, 77);
+        assert!(refreshed_legacy
+            .security_flags
+            .contains(&"org-account".to_string()));
+        assert!(!refreshed_legacy
+            .security_flags
+            .contains(&"verified-org".to_string()));
+        assert!(!refreshed_legacy
+            .security_flags
+            .contains(&"sha256-verified".to_string()));
+
+        let from_legacy_seed = build_app_from_seed(&legacy_seed);
+        assert_eq!(from_legacy_seed.trust_score, 77);
+        assert!(from_legacy_seed
+            .security_flags
+            .contains(&"org-account".to_string()));
+        assert!(from_legacy_seed
+            .security_flags
+            .contains(&"github-sha256-digest".to_string()));
+        assert!(!from_legacy_seed
+            .security_flags
+            .contains(&"verified-org".to_string()));
+        assert!(!from_legacy_seed
+            .security_flags
+            .contains(&"sha256-verified".to_string()));
+    }
+
+    #[test]
+    fn override_manual_emite_flag_e_ainda_exige_licenca_osi() {
+        let recent = days_ago(2);
+        let mut r = repo(10, Some(&recent));
+        r.full_name = "storytold/craft-anything".into();
+        r.name = "craft-anything".into();
+        r.created_at = Some(days_ago(10));
+        r.license = Some(GhLicense {
+            spdx_id: "Apache-2.0".into(),
+            name: "Apache License 2.0".into(),
+        });
+
+        assert!(is_famous_and_active(&r));
+
+        let rel = safe_release(5, 1_000, Some("sha256:01234567"));
+        let app = build_app(&r, Some(&rel), "");
+        assert_eq!(app.trust_score, 0);
+        assert!(app.security_flags.contains(&"manual-override".to_string()));
+        assert_eq!(app.category, "Development");
+
+        // Override manual NÃO pode burlar validação de licença OSI
+        r.license = None;
+        assert!(!is_famous_and_active(&r));
+
+        r.license = Some(GhLicense {
+            spdx_id: "NOASSERTION".into(),
+            name: "Other".into(),
+        });
+        assert!(!is_famous_and_active(&r));
+
+        r.license = Some(GhLicense {
+            spdx_id: "Proprietary".into(),
+            name: "Proprietary".into(),
+        });
+        assert!(!is_famous_and_active(&r));
     }
 
     #[test]

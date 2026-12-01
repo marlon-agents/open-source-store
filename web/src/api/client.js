@@ -60,6 +60,7 @@ function seedEntryToApp(e) {
     const repo = e.repo || {};
     const rel = e.release || {};
     const asset = (rel.assets || [])[0] || {};
+    const hasSha256Digest = Boolean(asset.digest && String(asset.digest).toLowerCase().startsWith('sha256:'));
     return {
         id: repo.full_name,
         name: repo.name,
@@ -79,12 +80,12 @@ function seedEntryToApp(e) {
         download_url: asset.browser_download_url || '',
         file_name: asset.name || '',
         size_bytes: asset.size || 0,
-        sha256: asset.digest || null,
+        sha256: hasSha256Digest ? asset.digest : null,
         published_at: rel.published_at || '',
         tags: repo.topics || [],
         trust_score: e.trust_score || 0,
         security_flags: e.security_flags || ['osi-license'],
-        warnings: asset.digest ? [] : ['no-sha256-digest'],
+        warnings: hasSha256Digest ? [] : ['no-sha256-digest'],
         installed: false,
         installed_version: null,
         has_update: false,
@@ -127,6 +128,7 @@ async function webCall(cmd, args) {
             const ageDays = it.created_at ? (Date.now() - Date.parse(it.created_at)) / 86_400_000 : 0;
             const flags = ['osi-license'];
             if (ageDays >= 730) flags.push('mature-repo');
+            if (it.owner?.type === 'Organization') flags.push('org-account');
             return {
                 id: it.full_name,
                 name: it.name,
@@ -146,8 +148,9 @@ async function webCall(cmd, args) {
                 download_url: '',
                 file_name: '',
                 size_bytes: 0,
+                sha256: null,
                 tags: it.topics || [],
-                trust_score: Math.min(70, 35 + Math.round(Math.log10(Math.max(it.stargazers_count || 1, 10)) * 5)),
+                trust_score: 0,
                 security_flags: flags,
                 warnings: ['no-sha256-digest'],
                 installed: false,

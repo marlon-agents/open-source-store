@@ -4,8 +4,9 @@
     "trust_score": 95,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -206,11 +207,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 95,
+    "trust_score": 100,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -429,11 +432,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 95,
+    "trust_score": 100,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -613,8 +618,8 @@
     "trust_score": 94,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -784,11 +789,13 @@
   },
   {
     "category": "Graphics",
-    "trust_score": 93,
+    "trust_score": 98,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -944,11 +951,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 93,
+    "trust_score": 98,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -1129,8 +1137,9 @@
     "trust_score": 92,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -1272,11 +1281,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 92,
+    "trust_score": 97,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -1475,11 +1486,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 91,
+    "trust_score": 96,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -1629,11 +1642,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 91,
+    "trust_score": 96,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -1824,11 +1839,12 @@
   },
   {
     "category": "Games",
-    "trust_score": 91,
+    "trust_score": 96,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -2147,11 +2163,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 91,
+    "trust_score": 96,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -2306,10 +2323,12 @@
   },
   {
     "category": "Internet",
-    "trust_score": 90,
+    "trust_score": 95,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -2522,11 +2541,13 @@
   },
   {
     "category": "Games",
-    "trust_score": 90,
+    "trust_score": 95,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -2713,11 +2734,13 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 90,
+    "trust_score": 95,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -2915,11 +2938,12 @@
   },
   {
     "category": "Multimedia",
-    "trust_score": 90,
+    "trust_score": 95,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -3012,11 +3036,13 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 90,
+    "trust_score": 95,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -3320,11 +3346,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 90,
+    "trust_score": 95,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -3504,8 +3532,9 @@
     "trust_score": 90,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -3942,11 +3971,13 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 90,
+    "trust_score": 95,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -4106,8 +4137,8 @@
     "trust_score": 90,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -4205,11 +4236,13 @@
   },
   {
     "category": "Science",
-    "trust_score": 89,
+    "trust_score": 94,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -4352,11 +4385,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 89,
+    "trust_score": 94,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account"
     ],
     "repo": {
       "full_name": "stablyai/orca",
@@ -4515,8 +4550,8 @@
     "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -4648,7 +4683,8 @@
     "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
       "mature-repo"
     ],
     "repo": {
@@ -4817,11 +4853,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 89,
+    "trust_score": 94,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -4960,8 +4997,9 @@
     "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -5132,11 +5170,12 @@
   },
   {
     "category": "Internet",
-    "trust_score": 88,
+    "trust_score": 93,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -5271,11 +5310,12 @@
   },
   {
     "category": "Science",
-    "trust_score": 87,
+    "trust_score": 92,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -5428,7 +5468,8 @@
     "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
       "mature-repo"
     ],
     "repo": {
@@ -5547,8 +5588,9 @@
     "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -5655,11 +5697,12 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 87,
+    "trust_score": 92,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -5865,11 +5908,13 @@
   },
   {
     "category": "Graphics",
-    "trust_score": 87,
+    "trust_score": 92,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -6033,8 +6078,8 @@
     "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -6264,8 +6309,8 @@
     "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -6376,8 +6421,8 @@
     "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -6562,11 +6607,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 87,
+    "trust_score": 92,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -6653,10 +6699,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 86,
+    "trust_score": 91,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -6874,10 +6922,11 @@
   },
   {
     "category": "Development",
-    "trust_score": 86,
+    "trust_score": 91,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -7090,8 +7139,9 @@
     "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -7216,8 +7266,8 @@
     "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -7293,8 +7343,8 @@
     "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -7556,11 +7606,12 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 85,
+    "trust_score": 90,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -7661,10 +7712,11 @@
   },
   {
     "category": "Development",
-    "trust_score": 85,
+    "trust_score": 90,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -7859,11 +7911,12 @@
   },
   {
     "category": "Graphics",
-    "trust_score": 85,
+    "trust_score": 90,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -7975,8 +8028,9 @@
     "trust_score": 85,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -8143,7 +8197,7 @@
     "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -8328,11 +8382,13 @@
   },
   {
     "category": "Science",
-    "trust_score": 84,
+    "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -8426,11 +8482,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 84,
+    "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -8552,11 +8610,13 @@
   },
   {
     "category": "Office",
-    "trust_score": 84,
+    "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -8723,8 +8783,9 @@
     "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -9096,11 +9157,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 84,
+    "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -9267,10 +9330,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 84,
+    "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -9616,11 +9681,13 @@
   },
   {
     "category": "Development",
-    "trust_score": 84,
+    "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -9900,8 +9967,9 @@
     "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -10005,8 +10073,10 @@
     "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -10250,8 +10320,9 @@
     "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -10335,8 +10406,9 @@
     "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -10471,11 +10543,12 @@
   },
   {
     "category": "Graphics",
-    "trust_score": 84,
+    "trust_score": 89,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -10561,8 +10634,8 @@
     "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -10643,10 +10716,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 83,
+    "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -10752,11 +10827,14 @@
   },
   {
     "category": "Science",
-    "trust_score": 83,
+    "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account"
     ],
     "repo": {
       "full_name": "tinyhumansai/openhuman",
@@ -10891,11 +10969,12 @@
   },
   {
     "category": "Office",
-    "trust_score": 83,
+    "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -11087,10 +11166,11 @@
   },
   {
     "category": "Development",
-    "trust_score": 83,
+    "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -11194,8 +11274,8 @@
     "trust_score": 83,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -11345,11 +11425,13 @@
   },
   {
     "category": "Office",
-    "trust_score": 83,
+    "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -11512,11 +11594,13 @@
   },
   {
     "category": "Security",
-    "trust_score": 83,
+    "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -11616,8 +11700,8 @@
     "trust_score": 83,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -11819,11 +11903,12 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 83,
+    "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -11913,11 +11998,13 @@
   },
   {
     "category": "Graphics",
-    "trust_score": 83,
+    "trust_score": 88,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -12029,11 +12116,13 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 82,
+    "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -12196,11 +12285,12 @@
   },
   {
     "category": "Office",
-    "trust_score": 82,
+    "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -12314,11 +12404,13 @@
   },
   {
     "category": "Office",
-    "trust_score": 82,
+    "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -12618,8 +12710,9 @@
     "trust_score": 82,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -12795,11 +12888,13 @@
   },
   {
     "category": "Office",
-    "trust_score": 82,
+    "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -12914,11 +13009,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 82,
+    "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -13160,8 +13256,8 @@
     "trust_score": 82,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -13269,11 +13365,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 82,
+    "trust_score": 87,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -13388,10 +13485,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 81,
+    "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy"
     ],
     "repo": {
       "full_name": "farion1231/cc-switch",
@@ -13533,10 +13632,11 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 81,
+    "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -13693,11 +13793,14 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 81,
+    "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -13865,7 +13968,8 @@
     "trust_score": 81,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
       "mature-repo"
     ],
     "repo": {
@@ -14046,10 +14150,11 @@
   },
   {
     "category": "Multimedia",
-    "trust_score": 81,
+    "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -14136,11 +14241,12 @@
   },
   {
     "category": "Office",
-    "trust_score": 81,
+    "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -14293,8 +14399,8 @@
     "trust_score": 81,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -14367,7 +14473,8 @@
     "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
       "mature-repo"
     ],
     "repo": {
@@ -14440,10 +14547,11 @@
   },
   {
     "category": "Development",
-    "trust_score": 80,
+    "trust_score": 85,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -14532,7 +14640,7 @@
     "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -14699,8 +14807,8 @@
     "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -14808,10 +14916,11 @@
   },
   {
     "category": "Security",
-    "trust_score": 80,
+    "trust_score": 85,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -14958,11 +15067,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 80,
+    "trust_score": 85,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -15045,7 +15155,7 @@
     "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -15196,11 +15306,12 @@
   },
   {
     "category": "Internet",
-    "trust_score": 80,
+    "trust_score": 85,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -15305,8 +15416,8 @@
     "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -15421,11 +15532,12 @@
   },
   {
     "category": "Science",
-    "trust_score": 80,
+    "trust_score": 85,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -15506,11 +15618,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 80,
+    "trust_score": 85,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -15618,8 +15731,8 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -15810,7 +15923,7 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -15935,7 +16048,7 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -16060,8 +16173,8 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -16462,8 +16575,8 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -16536,11 +16649,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 79,
+    "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -16917,8 +17031,8 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -17029,8 +17143,8 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -17090,11 +17204,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 79,
+    "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -17237,11 +17352,12 @@
   },
   {
     "category": "Internet",
-    "trust_score": 79,
+    "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -17359,8 +17475,8 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -17461,11 +17577,13 @@
   },
   {
     "category": "Security",
-    "trust_score": 79,
+    "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -17675,7 +17793,7 @@
     "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -17802,8 +17920,8 @@
     "trust_score": 78,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -17912,8 +18030,8 @@
     "trust_score": 78,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -18020,11 +18138,12 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 78,
+    "trust_score": 83,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -18093,8 +18212,8 @@
     "trust_score": 78,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -18265,11 +18384,12 @@
   },
   {
     "category": "Internet",
-    "trust_score": 78,
+    "trust_score": 83,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -18373,11 +18493,13 @@
   },
   {
     "category": "Science",
-    "trust_score": 78,
+    "trust_score": 83,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -18454,10 +18576,12 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 78,
+    "trust_score": 83,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -18643,8 +18767,8 @@
     "trust_score": 78,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -18979,8 +19103,9 @@
     "trust_score": 78,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -19228,11 +19353,13 @@
   },
   {
     "category": "Internet",
-    "trust_score": 78,
+    "trust_score": 83,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -19359,10 +19486,11 @@
   },
   {
     "category": "Development",
-    "trust_score": 77,
+    "trust_score": 82,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -19578,7 +19706,7 @@
     "trust_score": 77,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -19749,10 +19877,12 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 77,
+    "trust_score": 82,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -19832,10 +19962,12 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 77,
+    "trust_score": 82,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -19938,7 +20070,7 @@
     "trust_score": 77,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -20105,8 +20237,9 @@
     "trust_score": 77,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -20224,8 +20357,8 @@
     "trust_score": 77,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -20319,11 +20452,12 @@
   },
   {
     "category": "Internet",
-    "trust_score": 77,
+    "trust_score": 82,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -20430,11 +20564,12 @@
   },
   {
     "category": "Graphics",
-    "trust_score": 77,
+    "trust_score": 82,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -20601,7 +20736,7 @@
     "trust_score": 76,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -20737,7 +20872,8 @@
     "trust_score": 76,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "signature-present-unverified",
       "mature-repo"
     ],
     "repo": {
@@ -20866,10 +21002,11 @@
   },
   {
     "category": "Development",
-    "trust_score": 76,
+    "trust_score": 81,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -20969,7 +21106,7 @@
     "trust_score": 76,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -21252,7 +21389,7 @@
     "trust_score": 76,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest"
     ],
     "repo": {
       "full_name": "chthollyphile/folia-major",
@@ -21380,7 +21517,8 @@
     "trust_score": 76,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
       "mature-repo"
     ],
     "repo": {
@@ -21478,8 +21616,8 @@
     "trust_score": 76,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -21561,11 +21699,12 @@
   },
   {
     "category": "Science",
-    "trust_score": 76,
+    "trust_score": 81,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -21652,8 +21791,8 @@
     "trust_score": 76,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -21736,10 +21875,11 @@
   },
   {
     "category": "Development",
-    "trust_score": 75,
+    "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest",
+      "security-policy"
     ],
     "repo": {
       "full_name": "koala73/worldmonitor",
@@ -21849,7 +21989,7 @@
     "trust_score": 75,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -21990,11 +22130,12 @@
   },
   {
     "category": "Internet",
-    "trust_score": 75,
+    "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -22252,7 +22393,7 @@
     "trust_score": 75,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -22420,8 +22561,10 @@
     "trust_score": 75,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -22612,11 +22755,14 @@
   },
   {
     "category": "Security",
-    "trust_score": 75,
+    "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -22798,8 +22944,9 @@
     "trust_score": 75,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -22928,8 +23075,8 @@
     "trust_score": 75,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -23038,8 +23185,8 @@
     "trust_score": 75,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -23162,11 +23309,12 @@
   },
   {
     "category": "Development",
-    "trust_score": 75,
+    "trust_score": 80,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -23277,7 +23425,7 @@
     "trust_score": 74,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -23354,10 +23502,11 @@
   },
   {
     "category": "Office",
-    "trust_score": 74,
+    "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -23449,10 +23598,12 @@
   },
   {
     "category": "Multimedia",
-    "trust_score": 74,
+    "trust_score": 79,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -23565,8 +23716,8 @@
     "trust_score": 74,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -23685,8 +23836,8 @@
     "trust_score": 73,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "org-account"
     ],
     "repo": {
       "full_name": "vicinaehq/vicinae",
@@ -23781,7 +23932,7 @@
     "trust_score": 73,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -23913,7 +24064,9 @@
     "trust_score": 73,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
       "mature-repo"
     ],
     "repo": {
@@ -24104,10 +24257,11 @@
   },
   {
     "category": "Development",
-    "trust_score": 73,
+    "trust_score": 78,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -24208,11 +24362,12 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 73,
+    "trust_score": 78,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -24370,8 +24525,8 @@
     "trust_score": 73,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -24434,8 +24589,8 @@
     "trust_score": 72,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -24499,7 +24654,8 @@
     "trust_score": 72,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest",
+      "signature-present-unverified"
     ],
     "repo": {
       "full_name": "AnInsomniacy/rayburst",
@@ -24624,8 +24780,8 @@
     "trust_score": 72,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -24694,8 +24850,8 @@
     "trust_score": 72,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "org-account"
     ],
     "repo": {
       "full_name": "lemonade-sdk/lemonade",
@@ -24847,8 +25003,8 @@
     "trust_score": 72,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -24963,11 +25119,13 @@
   },
   {
     "category": "Graphics",
-    "trust_score": 72,
+    "trust_score": 77,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -25100,7 +25258,7 @@
     "trust_score": 71,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest"
     ],
     "repo": {
       "full_name": "CyberTimon/RapidRAW",
@@ -25346,8 +25504,10 @@
     "trust_score": 71,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -25553,11 +25713,12 @@
   },
   {
     "category": "Games",
-    "trust_score": 71,
+    "trust_score": 76,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -25640,7 +25801,8 @@
     "trust_score": 71,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "signature-present-unverified",
       "mature-repo"
     ],
     "repo": {
@@ -25765,7 +25927,7 @@
     "trust_score": 71,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -25837,7 +25999,8 @@
     "trust_score": 70,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
       "mature-repo"
     ],
     "repo": {
@@ -25958,7 +26121,7 @@
     "trust_score": 70,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -26132,7 +26295,7 @@
     "trust_score": 70,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -26201,11 +26364,13 @@
   },
   {
     "category": "Office",
-    "trust_score": 69,
+    "trust_score": 74,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account"
     ],
     "repo": {
       "full_name": "iOfficeAI/OfficeCLI",
@@ -26319,10 +26484,11 @@
   },
   {
     "category": "Utilities",
-    "trust_score": 69,
+    "trust_score": 74,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "security-policy",
       "mature-repo"
     ],
     "repo": {
@@ -26419,7 +26585,8 @@
     "trust_score": 69,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "signature-present-unverified",
       "mature-repo"
     ],
     "repo": {
@@ -26537,8 +26704,9 @@
     "trust_score": 69,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -26621,7 +26789,7 @@
     "trust_score": 69,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -26771,8 +26939,8 @@
     "trust_score": 69,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -26912,11 +27080,13 @@
   },
   {
     "category": "Internet",
-    "trust_score": 68,
+    "trust_score": 73,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -26999,11 +27169,13 @@
   },
   {
     "category": "Internet",
-    "trust_score": 68,
+    "trust_score": 73,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -27135,7 +27307,8 @@
     "trust_score": 68,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
       "mature-repo"
     ],
     "repo": {
@@ -27225,7 +27398,7 @@
     "trust_score": 68,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -27342,7 +27515,8 @@
     "trust_score": 68,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
+      "checksum-file",
       "mature-repo"
     ],
     "repo": {
@@ -27423,11 +27597,14 @@
   },
   {
     "category": "Multimedia",
-    "trust_score": 68,
+    "trust_score": 73,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -27529,7 +27706,7 @@
     "trust_score": 68,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -27657,7 +27834,7 @@
     "trust_score": 68,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -27774,7 +27951,7 @@
     "trust_score": 68,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -27892,7 +28069,7 @@
     "trust_score": 67,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -27960,7 +28137,7 @@
     "trust_score": 67,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -28072,7 +28249,7 @@
     "trust_score": 66,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -28247,7 +28424,8 @@
     "trust_score": 66,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest",
+      "signature-present-unverified"
     ],
     "repo": {
       "full_name": "ayangweb/BongoCat",
@@ -28336,7 +28514,7 @@
     "trust_score": 66,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -28415,7 +28593,7 @@
     "trust_score": 66,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -28501,10 +28679,13 @@
   },
   {
     "category": "Multimedia",
-    "trust_score": 65,
+    "trust_score": 70,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "security-policy"
     ],
     "repo": {
       "full_name": "zhouxiaoka/autoclip",
@@ -28583,11 +28764,12 @@
   },
   {
     "category": "Multimedia",
-    "trust_score": 65,
+    "trust_score": 70,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -28960,7 +29142,8 @@
     "trust_score": 65,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest",
+      "checksum-file"
     ],
     "repo": {
       "full_name": "guohuiyuan/go-music-dl",
@@ -29315,7 +29498,7 @@
     "trust_score": 65,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest"
     ],
     "repo": {
       "full_name": "Chevey339/kelivo",
@@ -29480,8 +29663,8 @@
     "trust_score": 62,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -29543,7 +29726,7 @@
     "trust_score": 60,
     "security_flags": [
       "osi-license",
-      "sha256-verified"
+      "github-sha256-digest"
     ],
     "repo": {
       "full_name": "BlackHatDevX/openspot-music-app",
@@ -29632,7 +29815,7 @@
     "trust_score": 59,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -29720,7 +29903,7 @@
     "trust_score": 58,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
+      "github-sha256-digest",
       "mature-repo"
     ],
     "repo": {
@@ -29810,11 +29993,15 @@
   },
   {
     "category": "Development",
-    "trust_score": 85,
+    "trust_score": 90,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
+      "manual-override"
     ],
     "repo": {
       "full_name": "storytold/craft-anything",
@@ -30009,8 +30196,11 @@
     "trust_score": 71,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "org-account",
+      "manual-override"
     ],
     "repo": {
       "full_name": "storytold/anicraft",
@@ -30209,11 +30399,15 @@
   },
   {
     "category": "Graphics",
-    "trust_score": 79,
+    "trust_score": 84,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "security-policy",
+      "org-account",
+      "manual-override"
     ],
     "repo": {
       "full_name": "storytold/cadcraft",
@@ -30408,8 +30602,11 @@
     "trust_score": 77,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org"
+      "github-sha256-digest",
+      "checksum-file",
+      "signature-present-unverified",
+      "org-account",
+      "manual-override"
     ],
     "repo": {
       "full_name": "storytold/deckcraft",
@@ -30604,8 +30801,8 @@
     "trust_score": 77,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -30692,11 +30889,13 @@
   },
   {
     "category": "Other",
-    "trust_score": 88,
+    "trust_score": 93,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -30847,8 +31046,8 @@
     "trust_score": 72,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -30956,8 +31155,9 @@
     "trust_score": 85,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -31061,11 +31261,13 @@
   },
   {
     "category": "Office",
-    "trust_score": 86,
+    "trust_score": 91,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "security-policy",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -31203,8 +31405,9 @@
     "trust_score": 86,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "checksum-file",
+      "org-account",
       "mature-repo"
     ],
     "repo": {
@@ -31369,8 +31572,8 @@
     "trust_score": 73,
     "security_flags": [
       "osi-license",
-      "sha256-verified",
-      "verified-org",
+      "github-sha256-digest",
+      "org-account",
       "mature-repo"
     ],
     "repo": {

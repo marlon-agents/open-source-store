@@ -28,7 +28,7 @@ Instead of hunting repository by repository, search, verify SHA-256 checksums, i
 - **No central package registry required:** pulls releases directly from upstream GitHub repositories (`/repos/{owner}/{repo}` + `/releases/latest`).
 - **204 curated open-source apps + live GitHub search:** browse pre-vetted tools (`yt-dlp`, `uv`, `LocalSend`, `Logseq`, `Ollama`, etc.) via [`data/curated.json`](data/curated.json) or live-search any repository on GitHub.
 - **Smart OS & architecture matching:** [`platform.rs`](src-tauri/src/platform.rs) scores release assets to pick the right binary for your machine (`.exe`/`.msi` on Windows, `.AppImage`/`.deb`/`.rpm` on Linux, `.dmg`/`.app.tar.gz` on macOS).
-- **SHA-256 verification & trust scoring:** streaming downloads in Rust with real-time progress events (`download-progress`), SHA-256 digest checks, and 5-gate curation security flags ([`data/curation-policy.json`](data/curation-policy.json)).
+- **SHA-256 verification & Catalog Score:** streaming downloads in Rust with real-time progress events (`download-progress`), GitHub SHA-256 digest checks, and a 5-gate curation policy ([`data/curation-policy.json`](data/curation-policy.json)). The **Catalog Score** summarizes GitHub release metadata signals (OSI license, activity, release assets, native SHA-256 digest, `SECURITY.md`, GitHub organization account) — it is **not** a security audit or guarantee of trustworthiness.
 - **One-click updates & zero bloat:** tracks installed apps in `installed.json`, checks for newer GitHub Releases, and runs cleanly without Electron overhead.
 - **Try in browser first:** full catalog & live GitHub search available on [GitHub Pages](https://marlonferreira1800-hue.github.io/open-source-store/) without installing anything.
 
@@ -44,11 +44,11 @@ Real UI screenshots captured from the web build (`npm run dev` on `localhost:142
 
 ![OpenStore App Catalog and Search](docs/screenshots/01-catalogo-busca.png)
 
-**Catalog & Live Search**: Browse 204 curated FOSS apps with latest release version, asset size, install readiness, and trust score — or live-search any open-source repository on GitHub.
+**Catalog & Live Search**: Browse 204 curated FOSS apps with latest release version, asset size, install readiness, and Catalog Score (a GitHub release metadata summary, not a security audit) — or live-search any open-source repository on GitHub (live-search results are marked *Not rated*).
 
 ![OpenStore App Details Modal](docs/screenshots/02-detalhes-app.png)
 
-**App Details & Security Checks**: Inspect release metadata, license, GitHub stars, trust score, SHA-256 integrity status, security flags, tags, and direct actions.
+**App Details & Metadata Signals**: Inspect release metadata, license, GitHub stars, Catalog Score, integrity status (GitHub SHA-256 digest, unverified checksum/signature files, or not provided), metadata/override flags, tags, and direct actions.
 
 ![OpenStore Categories Sidebar](docs/screenshots/03-menu-categorias.png)
 
@@ -106,7 +106,7 @@ open-source-store/
 │   ├── categories.json             # Store categories
 │   ├── curated.json                # 204 curated repositories (owner/repo)
 │   ├── catalog-seed.json           # Pre-built catalog snapshot for instant startup
-│   └── curation-policy.json        # 5-gate curation & trust policy
+│   └── curation-policy.json        # 5-gate curation & catalog scoring policy
 ├── docs/
 │   ├── ARCHITECTURE.md             # Technical architecture overview
 │   ├── CATALOG_AUDIT.md            # Automated catalog audit report
