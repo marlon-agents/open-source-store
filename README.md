@@ -194,6 +194,8 @@ cargo test
 ## Acknowledgments
 
 - **[Andrew Ziem (`@az0`)](https://github.com/az0)** (BleachBit maintainer) — for the [detailed audit in `bleachbit/bleachbit#2582`](https://github.com/bleachbit/bleachbit/discussions/2582#discussioncomment-20061317) that led to the Catalog Score redesign ([PR #31](https://github.com/marlonferreira1800-hue/open-source-store/pull/31)) and roadmap issues ([#28](https://github.com/marlonferreira1800-hue/open-source-store/issues/28), [#29](https://github.com/marlonferreira1800-hue/open-source-store/issues/29), [#30](https://github.com/marlonferreira1800-hue/open-source-store/issues/30)).
+- **[julyx10 (`@julyx10`)](https://github.com/julyx10)** (Lap author) — for welcoming Lap's listing in OpenStore after our outreach ([julyx10/lap#617](https://github.com/julyx10/lap/discussions/617)).
+- **[`@qishibo`](https://github.com/qishibo)** (Another Redis Desktop Manager author) — for explicitly approving the app's display in OpenStore ([qishibo/AnotherRedisDesktopManager#1434](https://github.com/qishibo/AnotherRedisDesktopManager/discussions/1434)).
 
 ## Documentation & Contributing
 
