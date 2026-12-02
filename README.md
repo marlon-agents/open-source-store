@@ -197,6 +197,18 @@ cargo test
 - **[julyx10 (`@julyx10`)](https://github.com/julyx10)** (Lap author) — for welcoming Lap's listing in OpenStore after our outreach ([julyx10/lap#617](https://github.com/julyx10/lap/discussions/617)).
 - **[`@qishibo`](https://github.com/qishibo)** (Another Redis Desktop Manager author) — for explicitly approving the app's display in OpenStore ([qishibo/AnotherRedisDesktopManager#1434](https://github.com/qishibo/AnotherRedisDesktopManager/discussions/1434)).
 
+## Approved by App Authors
+
+App authors who reviewed and publicly welcomed their OpenStore listing. Apps whose author publicly approves the listing also show an "Author approved" badge in the store (see [`data/author-approvals.json`](data/author-approvals.json)).
+
+> "Thanks for adding Lap to OpenStore! The listing looks good from my side."
+>
+> — [julyx10](https://github.com/julyx10), author of [Lap](https://github.com/julyx10/lap) · [source](https://github.com/julyx10/lap/discussions/617)
+
+> "Thank you for your support. You can display it on your OpenStore"
+>
+> — [qishibo](https://github.com/qishibo), author of [Another Redis Desktop Manager](https://github.com/qishibo/AnotherRedisDesktopManager) · [source](https://github.com/qishibo/AnotherRedisDesktopManager/discussions/1434)
+
 ## Documentation & Contributing
 
 - Technical architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
