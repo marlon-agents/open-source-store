@@ -93,12 +93,40 @@ function seedEntryToApp(e) {
     };
 }
 
+
+function approvalsUrl() {
+    // Mesma origem do catálogo seed: o próprio repositório no raw.githubusercontent.com.
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    const repo = m && location.pathname.split('/')[1];
+    if (m && repo) return `https://raw.githubusercontent.com/${m[1]}/${repo}/main/data/author-approvals.json`;
+    return 'https://raw.githubusercontent.com/marlonferreira1800-hue/open-source-store/main/data/author-approvals.json';
+}
+
+let approvalsPromise = null;
+function fetchApprovals() {
+    if (!approvalsPromise) {
+        approvalsPromise = fetch(approvalsUrl())
+            .then(r => (r.ok ? r.json() : {}))
+            .catch(() => ({}));
+    }
+    return approvalsPromise;
+}
+
+async function mergeApprovals(apps) {
+    const approvals = await fetchApprovals();
+    for (const a of apps) {
+        const approval = approvals[a.id];
+        if (approval) a.author_approval = approval;
+    }
+    return apps;
+}
+
 async function fetchSeedCatalog() {
     try {
         const r = await fetch(seedCatalogUrl());
         if (!r.ok) return null;
         const seed = await r.json();
-        const apps = (Array.isArray(seed) ? seed : []).map(seedEntryToApp).filter(a => a.id);
+        const apps = await mergeApprovals((Array.isArray(seed) ? seed : []).map(seedEntryToApp).filter(a => a.id));
         if (!apps.length) return null;
         return { apps, total: apps.length, from_cache: false, from_seed: true, offline: false, fetched_at: new Date().toISOString() };
     } catch {
@@ -159,7 +187,7 @@ async function webCall(cmd, args) {
                 installed_path: null,
             };
         });
-        return { apps: items, total: items.length, from_cache: false, offline: false, fetched_at: new Date().toISOString() };
+        return { apps: await mergeApprovals(items), total: items.length, from_cache: false, offline: false, fetched_at: new Date().toISOString() };
     }
     if (cmd === 'get_categories') return DEMO_CATEGORIES;
     if (cmd === 'get_installed' || cmd === 'get_apps_to_update') {
