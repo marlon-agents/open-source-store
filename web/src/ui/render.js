@@ -110,6 +110,11 @@ function appCardHtml(app) {
         ? 'trust-high'
         : (score > 0 ? 'trust-med' : 'trust-unrated');
 
+    const approval = app.author_approval;
+    const approvalBadgeHtml = approval
+        ? `<button class="author-approved-badge" title="Author approved: &quot;${esc(approval.quote || '')}&quot; — ${esc(approval.by || '')}. Click to see the source." data-action="open-url" data-url="${esc(safeUrl(approval.source_url))}"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>AUTHOR APPROVED</button>`
+        : '';
+
     const cardClasses = [
         'app-card',
         app.installed ? 'is-installed' : '',
@@ -127,6 +132,7 @@ function appCardHtml(app) {
                 <div class="app-card-titles">
                     <div class="app-name">${esc(app.name)}</div>
                     <span class="author-badge">BY ${esc((app.author || 'UNKNOWN').toUpperCase())}</span>
+                    ${approvalBadgeHtml}
                     <div class="app-subtitle">${esc(app.tagline || '')}</div>
                 </div>
             </div>
