@@ -197,6 +197,7 @@ cargo test
 - **[julyx10 (`@julyx10`)](https://github.com/julyx10)** (Lap author) — for welcoming Lap's listing in OpenStore after our outreach ([julyx10/lap#617](https://github.com/julyx10/lap/discussions/617)).
 - **[`@qishibo`](https://github.com/qishibo)** (Another Redis Desktop Manager author) — for explicitly approving the app's display in OpenStore ([qishibo/AnotherRedisDesktopManager#1434](https://github.com/qishibo/AnotherRedisDesktopManager/discussions/1434)).
 - Thanks to [`@serhii-londar`](https://github.com/serhii-londar) and the maintainers of [`open-source-mac-os-apps`](https://github.com/serhii-londar/open-source-mac-os-apps) for adding Open Source Store to the list ([PR #2729](https://github.com/serhii-londar/open-source-mac-os-apps/pull/2729)).
+- **[`@Byron`](https://github.com/Byron)** (dua-cli author) — for approving dua's listing and for the kind words about OpenStore: "Thanks! Looks great to me! The store looks good as well 👏" ([Byron/dua-cli#441](https://github.com/Byron/dua-cli/discussions/441#discussioncomment-20097701)).
 
 ## Approved by App Authors
 
