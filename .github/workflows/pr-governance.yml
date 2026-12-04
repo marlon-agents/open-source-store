@@ -21,7 +21,7 @@ jobs:
             const repo = context.repo.repo;
             const pr = context.payload.pull_request;
             const author = pr.user.login;
-            const repoOwner = 'marlonferreira1800-hue';
+            const repoOwner = 'marlon-agents';
 
             // 1. Validar rigor do PR (título e descrição)
             const title = (pr.title || '').trim();

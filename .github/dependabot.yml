@@ -10,7 +10,7 @@ updates:
       - "dependencies"
       - "javascript"
     reviewers:
-      - "marlonferreira1800-hue"
+      - "marlon-agents"
 
   - package-ecosystem: "cargo"
     directory: "/src-tauri"
@@ -22,4 +22,4 @@ updates:
       - "dependencies"
       - "rust"
     reviewers:
-      - "marlonferreira1800-hue"
+      - "marlon-agents"
