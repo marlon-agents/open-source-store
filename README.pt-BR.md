@@ -7,13 +7,13 @@
 [![Release](https://img.shields.io/github/v/release/marlonferreira1800-hue/open-source-store)](https://github.com/marlonferreira1800-hue/open-source-store/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/marlonferreira1800-hue/open-source-store/total)](https://github.com/marlonferreira1800-hue/open-source-store/releases)
 [![Licença](https://img.shields.io/github/license/marlonferreira1800-hue/open-source-store)](LICENSE)
-[![Web](https://img.shields.io/website?url=https%3A%2F%2Fmarlonferreira1800-hue.github.io%2Fopen-source-store%2F&label=web)](https://marlonferreira1800-hue.github.io/open-source-store/)
+[![Web](https://img.shields.io/website?url=https%3A%2F%2Fmarlon-agents.github.io%2Fopen-source-store%2F&label=web)](https://marlon-agents.github.io/open-source-store/)
 
 Uma loja centralizada de aplicativos **open source** (app store alternativa): em vez de procurar repositório por repositório no GitHub, você busca, instala e atualiza tudo de um só lugar.
 
 **100% Rust no backend** com [Tauri 2.0](https://tauri.app) e interface modular em Vite + JavaScript vanilla.
 
-- **[Landing Page Oficial](https://marlonferreira1800-hue.github.io/open-source-store-landing/)** · **[Versão Web (Live Demo)](https://marlonferreira1800-hue.github.io/open-source-store/)** · **[Download Desktop](https://github.com/marlonferreira1800-hue/open-source-store/releases/latest)** · **[Artigo Técnico (Dev.to)](https://dev.to/marlonferreira1800hue/i-built-an-open-source-app-store-on-top-of-github-releases-using-rust-and-tauri-20-1f1i)**
+- **[Landing Page Oficial](https://marlon-agents.github.io/open-source-store-landing/)** · **[Versão Web (Live Demo)](https://marlon-agents.github.io/open-source-store/)** · **[Download Desktop](https://github.com/marlonferreira1800-hue/open-source-store/releases/latest)** · **[Artigo Técnico (Dev.to)](https://dev.to/marlonferreira1800hue/i-built-an-open-source-app-store-on-top-of-github-releases-using-rust-and-tauri-20-1f1i)**
 
 ## Demo em vídeo
 
@@ -62,7 +62,7 @@ O histórico completo de versões e suas mudanças está em [`CHANGELOG.md`](CHA
 
 ## Versão Web (sem instalar nada)
 
-Abra direto no navegador: **https://marlonferreira1800-hue.github.io/open-source-store/**
+Abra direto no navegador: **https://marlon-agents.github.io/open-source-store/**
 
 Publicada automaticamente no **GitHub Pages** a cada push na `main` (workflow [`pages.yml`](.github/workflows/pages.yml)). No modo web, o catálogo inicial vem do snapshot curado [`data/catalog-seed.json`](data/catalog-seed.json) (não consome rate limit) e a busca ao vivo funciona direto pela **API pública do GitHub** — sem baixar o app desktop. Instalar/atualizar apps continua exigindo o [app desktop](#download), e a interface avisa quando um recurso é exclusivo do desktop.
 
