@@ -2,18 +2,18 @@
 
 🇺🇸 [English](README.md) · 🇧🇷 **Português (BR)**
 
-[![CI](https://github.com/marlonferreira1800-hue/open-source-store/actions/workflows/ci.yml/badge.svg)](https://github.com/marlonferreira1800-hue/open-source-store/actions/workflows/ci.yml)
-[![Pages](https://github.com/marlonferreira1800-hue/open-source-store/actions/workflows/pages.yml/badge.svg)](https://github.com/marlonferreira1800-hue/open-source-store/actions/workflows/pages.yml)
-[![Release](https://img.shields.io/github/v/release/marlonferreira1800-hue/open-source-store)](https://github.com/marlonferreira1800-hue/open-source-store/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/marlonferreira1800-hue/open-source-store/total)](https://github.com/marlonferreira1800-hue/open-source-store/releases)
-[![Licença](https://img.shields.io/github/license/marlonferreira1800-hue/open-source-store)](LICENSE)
-[![Web](https://img.shields.io/website?url=https%3A%2F%2Fmarlonferreira1800-hue.github.io%2Fopen-source-store%2F&label=web)](https://marlonferreira1800-hue.github.io/open-source-store/)
+[![CI](https://github.com/marlon-agents/open-source-store/actions/workflows/ci.yml/badge.svg)](https://github.com/marlon-agents/open-source-store/actions/workflows/ci.yml)
+[![Pages](https://github.com/marlon-agents/open-source-store/actions/workflows/pages.yml/badge.svg)](https://github.com/marlon-agents/open-source-store/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/marlon-agents/open-source-store)](https://github.com/marlon-agents/open-source-store/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/marlon-agents/open-source-store/total)](https://github.com/marlon-agents/open-source-store/releases)
+[![Licença](https://img.shields.io/github/license/marlon-agents/open-source-store)](LICENSE)
+[![Web](https://img.shields.io/website?url=https%3A%2F%2Fmarlon-agents.github.io%2Fopen-source-store%2F&label=web)](https://marlon-agents.github.io/open-source-store/)
 
 Uma loja centralizada de aplicativos **open source** (app store alternativa): em vez de procurar repositório por repositório no GitHub, você busca, instala e atualiza tudo de um só lugar.
 
 **100% Rust no backend** com [Tauri 2.0](https://tauri.app) e interface modular em Vite + JavaScript vanilla.
 
-- **[Landing Page Oficial](https://marlonferreira1800-hue.github.io/open-source-store-landing/)** · **[Versão Web (Live Demo)](https://marlonferreira1800-hue.github.io/open-source-store/)** · **[Download Desktop](https://github.com/marlonferreira1800-hue/open-source-store/releases/latest)** · **[Artigo Técnico (Dev.to)](https://dev.to/marlonferreira1800hue/i-built-an-open-source-app-store-on-top-of-github-releases-using-rust-and-tauri-20-1f1i)**
+- **[Landing Page Oficial](https://marlon-agents.github.io/open-source-store-landing/)** · **[Versão Web (Live Demo)](https://marlon-agents.github.io/open-source-store/)** · **[Download Desktop](https://github.com/marlon-agents/open-source-store/releases/latest)** · **[Artigo Técnico (Dev.to)](https://dev.to/marlonferreira1800hue/i-built-an-open-source-app-store-on-top-of-github-releases-using-rust-and-tauri-20-1f1i)**
 
 ## Demo em vídeo
 
@@ -47,22 +47,22 @@ Screenshots reais da interface — dá para ver como é o projeto **sem instalar
 
 ## Download
 
-Baixe o instalador na página de [Releases](https://github.com/marlonferreira1800-hue/open-source-store/releases/latest):
+Baixe o instalador na página de [Releases](https://github.com/marlon-agents/open-source-store/releases/latest):
 
 | Plataforma | Arquivo |
 |---|---|
-| Windows (x64 NSIS) | [`OpenStore_0.1.3_x64-setup.exe`](https://github.com/marlonferreira1800-hue/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_x64-setup.exe) (2,4 MB) |
-| Windows (x64 MSI) | [`OpenStore_0.1.3_x64_en-US.msi`](https://github.com/marlonferreira1800-hue/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_x64_en-US.msi) (3,1 MB) |
-| macOS (Apple Silicon) | [`OpenStore_0.1.3_aarch64.dmg`](https://github.com/marlonferreira1800-hue/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_aarch64.dmg) (2,8 MB) |
-| Linux (AppImage) | [`OpenStore_0.1.3_amd64.AppImage`](https://github.com/marlonferreira1800-hue/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_amd64.AppImage) (78,4 MB) |
-| Linux (Debian/Ubuntu) | [`OpenStore_0.1.3_amd64.deb`](https://github.com/marlonferreira1800-hue/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_amd64.deb) (3,4 MB) |
-| Linux (Fedora/RHEL) | [`OpenStore-0.1.3-1.x86_64.rpm`](https://github.com/marlonferreira1800-hue/open-source-store/releases/download/v0.1.3/OpenStore-0.1.3-1.x86_64.rpm) (3,4 MB) |
+| Windows (x64 NSIS) | [`OpenStore_0.1.3_x64-setup.exe`](https://github.com/marlon-agents/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_x64-setup.exe) (2,4 MB) |
+| Windows (x64 MSI) | [`OpenStore_0.1.3_x64_en-US.msi`](https://github.com/marlon-agents/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_x64_en-US.msi) (3,1 MB) |
+| macOS (Apple Silicon) | [`OpenStore_0.1.3_aarch64.dmg`](https://github.com/marlon-agents/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_aarch64.dmg) (2,8 MB) |
+| Linux (AppImage) | [`OpenStore_0.1.3_amd64.AppImage`](https://github.com/marlon-agents/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_amd64.AppImage) (78,4 MB) |
+| Linux (Debian/Ubuntu) | [`OpenStore_0.1.3_amd64.deb`](https://github.com/marlon-agents/open-source-store/releases/download/v0.1.3/OpenStore_0.1.3_amd64.deb) (3,4 MB) |
+| Linux (Fedora/RHEL) | [`OpenStore-0.1.3-1.x86_64.rpm`](https://github.com/marlon-agents/open-source-store/releases/download/v0.1.3/OpenStore-0.1.3-1.x86_64.rpm) (3,4 MB) |
 
-O histórico completo de versões e suas mudanças está em [`CHANGELOG.md`](CHANGELOG.md) e na página de [Releases](https://github.com/marlonferreira1800-hue/open-source-store/releases).
+O histórico completo de versões e suas mudanças está em [`CHANGELOG.md`](CHANGELOG.md) e na página de [Releases](https://github.com/marlon-agents/open-source-store/releases).
 
 ## Versão Web (sem instalar nada)
 
-Abra direto no navegador: **https://marlonferreira1800-hue.github.io/open-source-store/**
+Abra direto no navegador: **https://marlon-agents.github.io/open-source-store/**
 
 Publicada automaticamente no **GitHub Pages** a cada push na `main` (workflow [`pages.yml`](.github/workflows/pages.yml)). No modo web, o catálogo inicial vem do snapshot curado [`data/catalog-seed.json`](data/catalog-seed.json) (não consome rate limit) e a busca ao vivo funciona direto pela **API pública do GitHub** — sem baixar o app desktop. Instalar/atualizar apps continua exigindo o [app desktop](#download), e a interface avisa quando um recurso é exclusivo do desktop.
 
@@ -94,7 +94,7 @@ cargo test
 
 ## Agradecimentos
 
-- **[Andrew Ziem (`@az0`)](https://github.com/az0)** (mantenedor do BleachBit) — pela [auditoria detalhada em `bleachbit/bleachbit#2582`](https://github.com/bleachbit/bleachbit/discussions/2582#discussioncomment-20061317) que levou à reformulação do Catalog Score ([PR #31](https://github.com/marlonferreira1800-hue/open-source-store/pull/31)) e às issues do roadmap ([#28](https://github.com/marlonferreira1800-hue/open-source-store/issues/28), [#29](https://github.com/marlonferreira1800-hue/open-source-store/issues/29), [#30](https://github.com/marlonferreira1800-hue/open-source-store/issues/30)).
+- **[Andrew Ziem (`@az0`)](https://github.com/az0)** (mantenedor do BleachBit) — pela [auditoria detalhada em `bleachbit/bleachbit#2582`](https://github.com/bleachbit/bleachbit/discussions/2582#discussioncomment-20061317) que levou à reformulação do Catalog Score ([PR #31](https://github.com/marlon-agents/open-source-store/pull/31)) e às issues do roadmap ([#28](https://github.com/marlon-agents/open-source-store/issues/28), [#29](https://github.com/marlon-agents/open-source-store/issues/29), [#30](https://github.com/marlon-agents/open-source-store/issues/30)).
 - **[julyx10 (`@julyx10`)](https://github.com/julyx10)** (autor do Lap) — por receber bem a listagem do Lap na OpenStore após nosso contato ([julyx10/lap#617](https://github.com/julyx10/lap/discussions/617)).
 - **[`@qishibo`](https://github.com/qishibo)** (autor do Another Redis Desktop Manager) — por aprovar explicitamente a exibição do app na OpenStore ([qishibo/AnotherRedisDesktopManager#1434](https://github.com/qishibo/AnotherRedisDesktopManager/discussions/1434)).
 
