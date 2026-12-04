@@ -53,7 +53,7 @@ function seedCatalogUrl() {
     const m = location.hostname.match(/^([^.]+)\.github\.io$/);
     const repo = m && location.pathname.split('/')[1];
     if (m && repo) return `https://raw.githubusercontent.com/${m[1]}/${repo}/main/data/catalog-seed.json`;
-    return 'https://raw.githubusercontent.com/marlonferreira1800-hue/open-source-store/main/data/catalog-seed.json';
+    return 'https://raw.githubusercontent.com/marlon-agents/open-source-store/main/data/catalog-seed.json';
 }
 
 function seedEntryToApp(e) {
@@ -99,7 +99,7 @@ function approvalsUrl() {
     const m = location.hostname.match(/^([^.]+)\.github\.io$/);
     const repo = m && location.pathname.split('/')[1];
     if (m && repo) return `https://raw.githubusercontent.com/${m[1]}/${repo}/main/data/author-approvals.json`;
-    return 'https://raw.githubusercontent.com/marlonferreira1800-hue/open-source-store/main/data/author-approvals.json';
+    return 'https://raw.githubusercontent.com/marlon-agents/open-source-store/main/data/author-approvals.json';
 }
 
 let approvalsPromise = null;
