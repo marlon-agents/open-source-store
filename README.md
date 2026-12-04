@@ -10,14 +10,14 @@
 [![Downloads](https://img.shields.io/github/downloads/marlonferreira1800-hue/open-source-store/total)](https://github.com/marlonferreira1800-hue/open-source-store/releases)
 [![Stars](https://img.shields.io/github/stars/marlonferreira1800-hue/open-source-store?style=flat)](https://github.com/marlonferreira1800-hue/open-source-store/stargazers)
 [![License](https://img.shields.io/github/license/marlonferreira1800-hue/open-source-store)](LICENSE)
-[![Web Demo](https://img.shields.io/website?url=https%3A%2F%2Fmarlonferreira1800-hue.github.io%2Fopen-source-store%2F&label=web%20demo)](https://marlonferreira1800-hue.github.io/open-source-store/)
+[![Web Demo](https://img.shields.io/website?url=https%3A%2F%2Fmarlon-agents.github.io%2Fopen-source-store%2F&label=web%20demo)](https://marlon-agents.github.io/open-source-store/)
 
 **A centralized cross-platform open-source app store built directly on top of GitHub Releases.**  
 Instead of hunting repository by repository, search, verify SHA-256 checksums, install, and update **204+ curated FOSS desktop apps** (or any public GitHub repo) from one fast native client.
 
 **100% Rust backend** powered by [Tauri 2.0](https://tauri.app) + modular Vite & vanilla JavaScript frontend.
 
-[**Live Web Demo**](https://marlonferreira1800-hue.github.io/open-source-store/) · [**Official Landing Page**](https://marlonferreira1800-hue.github.io/open-source-store-landing/) · [**Download Desktop (v0.1.3)**](https://github.com/marlonferreira1800-hue/open-source-store/releases/latest) · [**Architecture Post (Dev.to)**](https://dev.to/marlonferreira1800hue/i-built-an-open-source-app-store-on-top-of-github-releases-using-rust-and-tauri-20-1f1i)
+[**Live Web Demo**](https://marlon-agents.github.io/open-source-store/) · [**Official Landing Page**](https://marlon-agents.github.io/open-source-store-landing/) · [**Download Desktop (v0.1.3)**](https://github.com/marlonferreira1800-hue/open-source-store/releases/latest) · [**Architecture Post (Dev.to)**](https://dev.to/marlonferreira1800hue/i-built-an-open-source-app-store-on-top-of-github-releases-using-rust-and-tauri-20-1f1i)
 
 </div>
 
@@ -30,7 +30,7 @@ Instead of hunting repository by repository, search, verify SHA-256 checksums, i
 - **Smart OS & architecture matching:** [`platform.rs`](src-tauri/src/platform.rs) scores release assets to pick the right binary for your machine (`.exe`/`.msi` on Windows, `.AppImage`/`.deb`/`.rpm` on Linux, `.dmg`/`.app.tar.gz` on macOS).
 - **SHA-256 verification & Catalog Score:** streaming downloads in Rust with real-time progress events (`download-progress`), GitHub SHA-256 digest checks, and a 5-gate curation policy ([`data/curation-policy.json`](data/curation-policy.json)). The **Catalog Score** summarizes GitHub release metadata signals (OSI license, activity, release assets, native SHA-256 digest, `SECURITY.md`, GitHub organization account) — it is **not** a security audit or guarantee of trustworthiness.
 - **One-click updates & zero bloat:** tracks installed apps in `installed.json`, checks for newer GitHub Releases, and runs cleanly without Electron overhead.
-- **Try in browser first:** full catalog & live GitHub search available on [GitHub Pages](https://marlonferreira1800-hue.github.io/open-source-store/) without installing anything.
+- **Try in browser first:** full catalog & live GitHub search available on [GitHub Pages](https://marlon-agents.github.io/open-source-store/) without installing anything.
 
 ## Demo
 
@@ -79,7 +79,7 @@ Full release notes are tracked in [`CHANGELOG.md`](CHANGELOG.md) and [Releases](
 
 ## Web Version (Zero Install)
 
-Try it directly in your browser: **https://marlonferreira1800-hue.github.io/open-source-store/**
+Try it directly in your browser: **https://marlon-agents.github.io/open-source-store/**
 
 Deployed automatically to **GitHub Pages** on every push to `main` via [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The web mode loads the initial snapshot from [`data/catalog-seed.json`](data/catalog-seed.json) (zero GitHub API rate-limit hit on startup) and supports live GitHub repository search. Downloading and installing binaries requires the [desktop app](#download-desktop-app).
 
