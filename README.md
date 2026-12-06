@@ -198,6 +198,7 @@ cargo test
 - **[`@qishibo`](https://github.com/qishibo)** (Another Redis Desktop Manager author) — for explicitly approving the app's display in OpenStore ([qishibo/AnotherRedisDesktopManager#1434](https://github.com/qishibo/AnotherRedisDesktopManager/discussions/1434)).
 - Thanks to [`@serhii-londar`](https://github.com/serhii-londar) and the maintainers of [`open-source-mac-os-apps`](https://github.com/serhii-londar/open-source-mac-os-apps) for adding Open Source Store to the list ([PR #2729](https://github.com/serhii-londar/open-source-mac-os-apps/pull/2729)).
 - **[`@Byron`](https://github.com/Byron)** (dua-cli author) — for approving dua's listing and for the kind words about OpenStore: "Thanks! Looks great to me! The store looks good as well 👏" ([Byron/dua-cli#441](https://github.com/Byron/dua-cli/discussions/441#discussioncomment-20097701)).
+- **[`@nukeop`](https://github.com/nukeop)** (Nuclear maintainer) — for the feedback in [`nukeop/nuclear#2274`](https://github.com/nukeop/nuclear/discussions/2274#discussioncomment-20183293) that led to custom app icon overrides and native SHA-256 digest resolution in web search ([PR #44](https://github.com/marlon-agents/open-source-store/pull/44)).
 
 ## Approved by App Authors
 
