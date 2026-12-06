@@ -1,7 +1,7 @@
 name: PR Governance & Rigor
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, edited]
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
             const repo = context.repo.repo;
             const pr = context.payload.pull_request;
             const author = pr.user.login;
-            const repoOwner = 'marlonferreira1800-hue';
+            const repoOwner = context.repo.owner;
 
             // 1. Validar rigor do PR (título e descrição)
             const title = (pr.title || '').trim();
@@ -62,12 +62,16 @@ jobs:
                 `Apenas mudanças aprovadas pelo proprietário (@${repoOwner}) e dentro dos critérios de rigor são aceitas.`
               ].join('\n');
 
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: pr.number,
-                body: message
-              });
+              try {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: pr.number,
+                  body: message
+                });
+              } catch (commentError) {
+                core.warning(`Não foi possível comentar no PR (token somente leitura em PRs de fork): ${commentError.message}`);
+              }
 
               core.setFailed(errors.join(' | '));
             } else {
