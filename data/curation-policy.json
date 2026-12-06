@@ -226,5 +226,8 @@
       "id": "storytold/deckcraft",
       "category": "Office"
     }
-  ]
+  ],
+  "icon_overrides": {
+    "nukeop/nuclear": "https://raw.githubusercontent.com/nukeop/nuclear/master/flatpak/icons/512x512.png"
+  }
 }
