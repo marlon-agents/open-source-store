@@ -94,6 +94,8 @@ cargo test
 
 ## Agradecimentos
 
+- **[RamonUnch](https://github.com/RamonUnch)** (mantenedor do AltSnap) — por agradecer a inclusão do AltSnap na OpenStore e dizer que vai adicioná-la à wiki do AltSnap ([discussão #794](https://github.com/RamonUnch/AltSnap/discussions/794#discussioncomment-20177624)).
+
 - **[Andrew Ziem (`@az0`)](https://github.com/az0)** (mantenedor do BleachBit) — pela [auditoria detalhada em `bleachbit/bleachbit#2582`](https://github.com/bleachbit/bleachbit/discussions/2582#discussioncomment-20061317) que levou à reformulação do Catalog Score ([PR #31](https://github.com/marlonferreira1800-hue/open-source-store/pull/31)) e às issues do roadmap ([#28](https://github.com/marlonferreira1800-hue/open-source-store/issues/28), [#29](https://github.com/marlonferreira1800-hue/open-source-store/issues/29), [#30](https://github.com/marlonferreira1800-hue/open-source-store/issues/30)).
 - **[julyx10 (`@julyx10`)](https://github.com/julyx10)** (autor do Lap) — por receber bem a listagem do Lap na OpenStore após nosso contato ([julyx10/lap#617](https://github.com/julyx10/lap/discussions/617)).
 - **[`@qishibo`](https://github.com/qishibo)** (autor do Another Redis Desktop Manager) — por aprovar explicitamente a exibição do app na OpenStore ([qishibo/AnotherRedisDesktopManager#1434](https://github.com/qishibo/AnotherRedisDesktopManager/discussions/1434)).
