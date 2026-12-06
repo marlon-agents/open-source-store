@@ -74,6 +74,8 @@ struct CurationPolicy {
     dangerous_asset_extensions: Vec<String>,
     #[serde(default)]
     manual_allowlist_overrides: Vec<AllowlistOverride>,
+    #[serde(default)]
+    icon_overrides: std::collections::HashMap<String, String>,
 }
 
 static POLICY: OnceLock<CurationPolicy> = OnceLock::new();
@@ -89,6 +91,14 @@ fn seed_entries() -> &'static [SeedEntry] {
     SEED_ENTRIES.get_or_init(|| {
         serde_json::from_str(CATALOG_SEED_JSON).expect("data/catalog-seed.json inválido")
     })
+}
+
+fn icon_override(full_name: &str) -> Option<&'static str> {
+    policy()
+        .icon_overrides
+        .iter()
+        .find(|(k, _)| k.eq_ignore_ascii_case(full_name))
+        .map(|(_, v)| v.as_str())
 }
 
 fn days_since(iso: Option<&str>) -> Option<i64> {
@@ -743,7 +753,9 @@ fn build_app(repo: &GhRepo, release: Option<&GhRelease>, category_hint: &str) ->
         stars: repo.stargazers_count,
         pushed_at: repo.pushed_at.clone().unwrap_or_default(),
         downloads,
-        icon_url: repo.owner.avatar_url.clone(),
+        icon_url: icon_override(&repo.full_name)
+            .unwrap_or(&repo.owner.avatar_url)
+            .to_string(),
         github_url: repo.html_url.clone(),
         homepage: repo.homepage.clone().unwrap_or_default(),
         release_url,
@@ -1656,5 +1668,17 @@ mod tests {
         logseq.name = "logseq".into();
         logseq.topics = vec!["privacy".into(), "knowledge".into(), "notes".into()];
         assert_eq!(infer_category(&logseq), "Office");
+    }
+
+    #[test]
+    fn icon_override_applies_custom_app_icon_case_insensitively() {
+        let mut nuclear = repo(19000, Some("AGPL-3.0"));
+        nuclear.full_name = "Nukeop/Nuclear".into();
+        nuclear.name = "nuclear".into();
+        let app = build_app(&nuclear, Some(&safe_release(5, 1000, Some("sha256:abc"))), "Multimedia");
+        assert_eq!(
+            app.icon_url,
+            "https://raw.githubusercontent.com/nukeop/nuclear/master/flatpak/icons/512x512.png"
+        );
     }
 }
