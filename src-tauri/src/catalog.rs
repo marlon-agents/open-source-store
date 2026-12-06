@@ -1675,7 +1675,11 @@ mod tests {
         let mut nuclear = repo(19000, Some("AGPL-3.0"));
         nuclear.full_name = "Nukeop/Nuclear".into();
         nuclear.name = "nuclear".into();
-        let app = build_app(&nuclear, Some(&safe_release(5, 1000, Some("sha256:abc"))), "Multimedia");
+        let app = build_app(
+            &nuclear,
+            Some(&safe_release(5, 1000, Some("sha256:abc"))),
+            "Multimedia",
+        );
         assert_eq!(
             app.icon_url,
             "https://raw.githubusercontent.com/nukeop/nuclear/master/flatpak/icons/512x512.png"
