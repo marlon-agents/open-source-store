@@ -15,9 +15,11 @@ Agradecimentos especiais a [@az0](https://github.com/az0) (mantenedor do BleachB
 
 ### Adicionado
 - **Selo visível de `Manual Override`** nos cards, no cabeçalho do modal de detalhes e nas flags de metadados sempre que um aplicativo entra no catálogo via `manual_allowlist_overrides` (`manual-override`)
+- **Overrides de ícone personalizado (`icon_overrides`)** em `data/curation-policy.json`, aplicados no backend Rust e no cliente web (incluindo o ícone oficial `512x512.png` do Nuclear, sugerido por [@nukeop](https://github.com/nukeop) em [`nukeop/nuclear#2274`](https://github.com/nukeop/nuclear/discussions/2274#discussioncomment-20183293))
 
 ### Corrigido
 - **Detecção real de `SECURITY.md`** no pipeline de curadoria (`scripts/fetch-top100.mjs`) e preservação de flags derivadas do seed (`security-policy`, `org-account`, `manual-override`) ao atualizar entradas no backend Rust
+- **Resolução de digest SHA-256 nativo na busca web (`web/src/api/client.js`)**: a busca passa a consultar primeiro o `catalog-seed.json` e a buscar `/releases/latest` para resultados ao vivo, evitando alertas falsos de `no-sha256-digest` (reportado por [@nukeop](https://github.com/nukeop))
 - **Remoção do bypass de licença OSI em overrides manuais**: repositórios em `manual_allowlist_overrides` passam a exigir licença OSI permitida tanto na curadoria quanto no backend Rust
 - **Separação de arquivos `.sig`/`.asc` e manifestos de checksum**: arquivos de assinatura ou checksum não verificados não contam mais como digest SHA-256 verificado nem suprimem o aviso `no-sha256-digest`
 
