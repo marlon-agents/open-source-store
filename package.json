@@ -33,7 +33,7 @@
     "icons:generate": "python scripts/gen-icons.py"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.0.0"
+    "@tauri-apps/api": "^2.13.0"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0",
